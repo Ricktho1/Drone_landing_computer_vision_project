@@ -1,0 +1,108 @@
+%--------------------
+% Document type
+% -------------------
+\documentclass[11pt,a4paper]{article}
+
+%-----------------------
+% Input a file which contains all the setup 
+%-----------------------
+\input{setup}
+
+%-----------------------
+% Set pdf information and add title, fill in the fields
+%-----------------------
+\hypersetup{ 	
+pdfsubject = {},
+pdftitle = {COMP0xx Lab xx},
+pdfauthor = {}
+}
+
+%-----------------------
+% Begin document
+%-----------------------
+\begin{document} %All text i dokumentet hamnar mellan dessa taggar, allt ovanför är formatering av dokumentet
+
+%-----------------------
+% Title, author and date
+%-----------------------
+
+\title{\bfseries\huge COMP0242 Lab 01}
+\author{Author 1 \and Author 2 \and Author 3}
+\date{\today}
+\maketitle
+
+\section{Introduction}
+Write the introduction here. This should outline the problem you want to solve. Please try to write this in your own words, because that's the best way to internalise what the problem is about.
+
+There are no hard and fast rules, but we would guess no more than 50--100 words.
+
+\begin{figure}[h]
+\includegraphics[width=8cm]{figures/UCLEast.png}
+\centering
+\caption{An overview of the UCL East Campus.}
+\end{figure}
+
+\section{Materials and Methods}
+\label{sec:materials_and_methods}
+
+In this section you'll describe how you went about solving the problem identified in the introduction.
+
+\subsection{Materials}
+\label{subsec:materials}
+
+This lists the software and systems used and provides a brief explanation of what they are for. For example, you might list the Pinnochio simulator, the use of numpy, etc. This is important because you should think critically about the software used. It's very often the case that people end up with a sprawling mass of hundreds of software packages simply because they use one function from one package.
+
+This is most likely just to be a list of software.
+
+\subsection{Methods/Procedure}
+\label{subsec:methods}
+
+What approach was used to solve the problem?
+
+Again, there no hard and fast rules in terms of size. However, you need to provide enough information to explain the approach you took and citations if necessary.
+
+We'd guess 100--200 words.
+
+An example citation would be using Kalman filter \cite{KF}.
+
+To describe equations 
+
+For example, it might be the case that you have to solve the problem using \eqref{eqn:axb}, where
+\begin{equation}
+\mathbf{A} \mathbf{x} = \mathbf{b}
+\label{eqn:axb}
+\end{equation}
+In this equation,
+\begin{itemize}
+    \item \( \mathbf{A} \) is a matrix of coefficients,
+    \item \( \mathbf{x} \) is the vector of unknown variables,
+    \item \( \mathbf{b} \) is the vector of constants.
+\end{itemize}
+
+The goal is to find the vector \( \mathbf{x} \) that satisfies this equation. Various methods can be employed to solve for \( \mathbf{x} \), such as Gaussian elimination, matrix inversion, or iterative approaches. 
+
+\section{Results}
+\label{sec:results}
+
+What results did you get?
+
+You should discuss the results you got from the system. If your method has several bits to it (e.g., different parameter values) you might want to explore how the parameters impact performance. This is often called an ablation study.
+
+\section{Discussion}
+\label{sec:discussion}
+
+What do these results mean? How can you tie them to what's taught in the lecture and how robots might work with them?
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Summarise the conclusions your group drew. This includes things such as how well the solution worked and also how easy / difficult you found the problem to be and where the challenges lie. 
+
+
+
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{myreferences}
+
+\end{document}

@@ -1,0 +1,205 @@
+%--------------------
+% Document type
+% -------------------
+\documentclass[11pt,a4paper]{article}
+
+%-----------------------
+% Input a file which contains all the setup 
+%-----------------------
+\input{setup}
+
+% Additional package for typesetting units
+\usepackage{siunitx}
+
+
+%-----------------------
+% Set pdf information and add title, fill in the fields
+%-----------------------
+\hypersetup{ 	
+pdfsubject = {},
+pdftitle = {COMP0xxx Lab yy Group zz},
+pdfauthor = {}
+}
+
+%-----------------------
+% You can use macros; these set up a matrix and inverse
+%-----------------------
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\mati}[1]{\mathbf{#1}^{-1}}
+
+
+%-----------------------
+% Begin document
+%-----------------------
+\begin{document}
+
+%-----------------------
+% Title, author and date
+%-----------------------
+
+\title{\bfseries\huge COMP0xxx: Lab yy Planar Single Link Inverse Kinematics Problem}
+\author{Simon Julier \and Dags the Cat}
+\date{Group zz\\\today}
+\maketitle
+
+\section{Introduction}
+
+Inverse kinematics --- figuring out joint angles from an end effector position --- is one of the most important and challenging problems for robotics. In this report we are going to (thankfully) consider the problem of computing the inverse kinematics for a planar robot which contains a single link. The setup is shown in Figure~\ref{fig:ik_problem}. The fixed robot base is $\mathbf{B}$ which is at the origin. The end effector is at $\mathbf{E}$. The link is of fixed length $l$ and is rotated at an angle $\theta$.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.25\linewidth]{Figures/ik_problem.pdf}
+  \caption{The setup of the IK problem.}
+  \label{fig:ik_problem}
+\end{figure}
+
+The problem is as follows: suppose we are given a target end effector location $\vec{t}$ whose coordinates are
+\begin{equation}
+  \vec{t}=
+  \begin{bmatrix}
+    x\\
+    y
+  \end{bmatrix}
+\end{equation}
+we want to find the value of $\theta$ which minimizes the error between the end effector location and the target location. Note that if the distance of the target location from the base is not $l$, we will not be able to reach the target location precisely.
+
+\section{Materials and Methods}
+\label{sec:materials_and_methods}
+
+\subsection{Materials}
+\label{subsec:materials}
+
+All the code in this report was implemented using MATLAB R2023a running on Ubuntu Linux 24.04. The code is in the file \texttt{ik\_problem.m}.
+
+\subsection{Methods/Procedure}
+\label{subsec:methods}
+
+The location of the end effector is given by
+\begin{equation}
+  \vec{e}=l
+  \begin{bmatrix}
+    \cos\theta\\
+    \sin\theta
+  \end{bmatrix}
+\end{equation}
+
+We want to minimize the error between the target location and the end effector. We use Euclidean error. Therefore, we seek to find the value of $\theta$ which minimizes the value of
+\begin{equation*}
+  s=||\vec{e}-\vec{t}||.
+\end{equation*}
+
+We can simplify the problem and avoid the square root if we define the distance measure as squared distance,
+\begin{equation*}
+  s=||\vec{e}-\vec{t}||^2.
+\end{equation*}
+
+Expanding,
+\begin{equation*}
+  \begin{split}
+    s&=(x-l\cos\theta)^2+(y-l\sin\theta)^2\\
+    &=x^2-2xl\cos\theta+l^2\cos^2\theta+y^2-2yl\sin\theta+l^2\sin^2\theta\\
+    &=x^2+y^2+l^2-2xl\cos\theta-2yl\sin\theta
+  \end{split}
+\end{equation*}
+
+The maximum or minimum of a function is achieved at the value of $\theta$ where the derivative is zero. Taking derivatives,
+\begin{equation*}
+  \frac{ds}{d\theta}=2xl\sin\theta-2yl\cos\theta
+\end{equation*}
+
+Therefore, the maximum or minimum is given by
+\begin{equation*}
+  2xl\sin\theta=2yl\cos\theta
+\end{equation*}
+
+Removing the common factor $2l$ from both sides,
+\begin{equation*}
+  x\sin\theta=y\cos\theta
+\end{equation*}
+
+Therefore,
+\begin{equation}
+  \tan\theta=\frac{y}{x}.
+  \label{eqn:ik_solution}
+\end{equation}
+
+Note that the length of the arm $l$ doesn't change the solution.
+
+\section{Results}
+\label{sec:results}
+
+We can identify two main use cases: when the robot is able to reach
+the target point, and when the robot is not able to reach the target
+point.
+
+\subsection{Robot is Able to Reach the Target Point}
+
+In this case, it must be possible to write the target position in the form
+\begin{equation}
+  \vec{t}=r
+  \begin{bmatrix}
+    \cos\theta\\
+    \sin\theta
+  \end{bmatrix}
+  \label{eqn:test_case_1}
+\end{equation}
+where $r=l$.
+
+To test the solution, we generated a set of values of $\theta$ in the range $[\ang{0},\ang{359.5}]$ in steps of $\ang{0.5}$. The target position was generated using \eqref{eqn:test_case_1} and the solution generated using \eqref{eqn:ik_solution}. We used $l=5$ for these examples. The results are shown in Figure~\ref{fig:results_target_reached}.
+
+
+\begin{figure}[ht]
+  \centering
+  \subfigure[Target and end effector\label{fig:reached_positions}]
+  {\includegraphics[width=0.3\linewidth]{Figures/l5r5_positions.pdf}}
+  \subfigure[Computed angles\label{fig:reached_angles}]
+            {\includegraphics[width=0.3\linewidth]{Figures/l5r5_angles.pdf}}
+ \subfigure[Euclidean error\label{fig:reached_errors}]
+           {\includegraphics[width=0.3\linewidth]{Figures/l5r5_errors.pdf}}
+   \caption{Results for the case when the robot can reach the target.}
+  \label{fig:results_target_reached}
+\end{figure}
+
+\subsection{Robot is Not Able to Reach the Target Point}
+
+In this case, the target position can be written in the form
+\begin{equation}
+  \vec{t}=r
+  \begin{bmatrix}
+    \cos\theta\\
+    \sin\theta
+  \end{bmatrix}
+  \label{eqn:test_case_2}
+\end{equation}
+where $r\ne{l}$.
+
+We used $l=5$ and $r=4$ for these examples. The results are shown in Figure~\ref{fig:results_target_not_reached}.
+
+\begin{figure}[ht]
+  \centering
+  \subfigure[Target and end effector\label{fig:not_reached_positions}]
+  {\includegraphics[width=0.3\linewidth]{Figures/l5r4_positions.pdf}}
+  \subfigure[Computed angles\label{fig:not_reached_angles}]
+            {\includegraphics[width=0.3\linewidth]{Figures/l5r4_angles.pdf}}
+ \subfigure[Euclidean error\label{fig:not_reached_errors}]
+           {\includegraphics[width=0.3\linewidth]{Figures/l5r4_errors.pdf}}
+   \caption{Results for the case when the robot cannot reach the target.}
+  \label{fig:results_target_not_reached}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+First consider the results for when the target is reached, shown in Figure~\ref{fig:results_target_reached}. The position solutions are shown in Figure~\ref{fig:reached_positions}. As can be seen, both the target and end effectors lie in the same place, which is a circle of radius 5. The actual and computed values of $\theta$ are shown in Figure~\ref{fig:reached_angles}. As can be seen, the computed and estimated angles change at step 360: the ground truth values continue to rise, but the computed angle jumps from $\pi$ to $-\pi$. This is caused by ``angle wrapping'': angles exhibit a discontinuity, and \texttt{atan2} exhibits this at $\pi/-\pi$. Figure~\ref{fig:reached_errors} shows the errors. Perhaps surprisingly, the value does not appear to be zero. However, the vertical axis shows that the maximum error is approximately $6\times{10}^{-30}$. This error is sufficiently small that it is probably caused by numerical rounding issues.
+
+We now consider the results when the target is not reached, shown in Figure~\ref{fig:results_target_not_reached}. The effect of the difference between $l$ and $r$ can clearly be seen in Figure~\ref{fig:not_reached_positions}: the actual target position is a circle of radius 4, whereas the end effector position is constrained to lie on a radius of five. The computed angles are shown in Figure~\ref{fig:not_reached_angles}. The results are very similar to Figure~\ref{fig:reached_angles}, including the presence of angle wrapping. This is not surprising, since in both cases the angle is computed from \eqref{eqn:ik_solution}. Finally, the Euclidean error is shown in Figure~\ref{fig:not_reached_errors}. The error is about 1, which is consistent given that $l-r=1$. However, it appears that the error curve is not completely flat but is a bit ``fuzzy''. Once again, this is likely to be caused by numerical errors --- the vertical axis is extremely small.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+In this project we examined a very simple inverse kinematics solution to a simple problem. Using calculus, we derived from the equations a solution which minimises the Euclidean distance between the target and end point, even if the target position is not reachable. We evaluated the performance of the algorithm in two test cases. The results confirm our expectations. The results also illustrate angle wrapping and numerical rounding issues.
+
+\bibliographystyle{IEEEtran}
+\bibliography{myreferences}
+
+\end{document}
