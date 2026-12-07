@@ -191,6 +191,12 @@ Pipeline:
    made the outline polygonal and too large; an ellipse fit averages over all edge points.
 5. Fallbacks: no colour region → plain Hough; Hough finds nothing in the crop → colour mask.
 
+| Easy/000016 (IoU 0.951) | Own image (IoU 0.915) |
+|---|---|
+| ![](figures/combined_easy016.png) | ![](figures/combined_own.png) |
+
+*Combined method **without** GrabCut (union → ellipse fit).*
+
 **Why it still needed improving:** the ellipse inherits colour's overshoot — bright floor/railing pixels
 near the bottom of the globe fall inside the safe zone, so the ellipse extends below the globe.
 The boundary is still ≈ 5 % off (Easy/000016 IoU 0.951).
