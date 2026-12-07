@@ -266,8 +266,17 @@ blue/white colour signature, so no colour-based seed separates them reliably.
 
 **Other failures (mostly Hard):**
 
-- **Washed-out images** (e.g. Hard/000135–000150): the globe is greyish and low-contrast behind
-  reflections, so there is almost no blue and only weak edges — both methods find nothing usable.
+- **Washed-out images** (e.g. Hard/000135–000153): the globe is greyish and low-contrast behind
+  reflections, so there is almost no blue and only weak edges — both methods find nothing usable and
+  the mask is empty (IoU 0.000):
+
+  ![Hard/000144: washed-out globe, empty mask](figures/failure_hard144.png)
+
+- **Same wrong-seed problem as Easy/000035** (Hard/000036, IoU 0.000): the image is warped and the globe
+  shows mostly white clouds, so the bluish skylight frame again wins as the colour seed:
+
+  ![Hard/000036: prediction (green) on the skylight frame instead of the globe (red)](figures/failure_hard036.png)
+
 - **Hard images in general:** rotation/warping with black padding, occluding black
   boxes and objects in front of the globe break both the colour seed and the circle assumption.
 
@@ -338,7 +347,6 @@ useful region of the ROCs and include the hand-picked defaults). Each cell is th
   Easy/000016, so the improvement is not specific to the test set.
 
 ---
-
 ## References
 
 [1] C. Rother, V. Kolmogorov, A. Blake, "GrabCut: Interactive Foreground Extraction using Iterated
