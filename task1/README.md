@@ -14,7 +14,7 @@ It covers **1a** (two separate methods: colour thresholding and Hough circles), 
 | `roc_1c.py` | 1c — ROC curves (colour vs Hough); also holds `load_dataset` and `iou` |
 | `heatmap_1d.py` | 1d — mean-IoU heatmap of the combined method over two parameters |
 | `make_gt.py` | Click-to-annotate tool used to make the ground truth for our own photo |
-| `own_image.jpg`, `own_image_mask.png` | Our own captured photo and its hand-made ground truth |
+| `figures/own_image.jpg`, `figures/own_image_mask.png` | Our own captured photo and its hand-made ground truth |
 | `figures/` | Result figures used below |
 
 ---

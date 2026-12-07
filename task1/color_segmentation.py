@@ -69,11 +69,11 @@ def segment_color(img, blue_s_min=75, roi_grow=20, show=False, name="image"):
 if __name__ == "__main__":
     from roc_1c import iou
     img1 = cv2.imread('../Dataset_25/Easy/images/000016.png')
-    img2 = cv2.imread("own_image.jpg")
+    img2 = cv2.imread("figures/own_image.jpg")
     mask1 = segment_color(img1, show=True,name="dataset")
     mask2 = segment_color(img2, show=True, name="own image")
     gt_dataset = cv2.imread('../Dataset_25/Easy/masks/000016.png', cv2.IMREAD_GRAYSCALE)
-    gt_own_image= cv2.imread('own_image_mask.png', cv2.IMREAD_GRAYSCALE)
+    gt_own_image= cv2.imread('figures/own_image_mask.png', cv2.IMREAD_GRAYSCALE)
     # cv2.imshow("gt",gt)
     print("IoU Dataset:", iou(mask1, gt_dataset))
     print("IoU own images:", iou(mask2, gt_own_image))    
