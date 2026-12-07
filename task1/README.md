@@ -58,7 +58,7 @@ The 1a methods are called the same way: `segment_color(img)` and `segment_hough(
 > `mask = grabcut_refine(img, mask, band=band)` inside it is active (not commented out).
 
 **Running the scripts.** All paths are relative, so run everything from inside `task1/`, with the
-dataset placed next to it as `../Dataset_25/Dataset_25/{Easy,Medium,Hard}/{images,masks}/`:
+dataset placed next to it as `../Dataset_25/{Easy,Medium,Hard}/{images,masks}/`:
 
 ```bash
 cd task1

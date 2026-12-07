@@ -7,7 +7,7 @@ def empty(a):
 cv2.namedWindow("Trackbars")
 cv2.resizeWindow("Trackbars", 640, 480)
 
-img = cv2.imread('../Dataset_25/Dataset_25/Easy/images/000016.png')
+img = cv2.imread('../Dataset_25/Easy/images/000016.png')
 hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
 cv2.createTrackbar("HUE MIN", "Trackbars", 0, 179, empty)
 cv2.createTrackbar("HUE MAX", "Trackbars", 179, 179, empty)

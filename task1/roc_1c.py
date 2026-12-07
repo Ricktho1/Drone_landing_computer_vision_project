@@ -2,7 +2,7 @@ import cv2, numpy as np, matplotlib.pyplot as plt, os
 from color_segmentation import segment_color
 from hough_circles import segment_hough
 
-root = "../Dataset_25/Dataset_25"
+root = "../Dataset_25"
 
 def load_dataset(every=5):
     data = []

@@ -42,7 +42,7 @@ if __name__ == "__main__":
     plt.savefig("figures/heatmap_1d.png")
     plt.show()
 
-    for(name,img_path,gt_path) in [("Easy16", "../Dataset_25/Dataset_25/Easy/images/000016.png", "../Dataset_25/Dataset_25/Easy/masks/000016.png"), ("Own","own_image.jpg","own_image_mask.png")]:
+    for(name,img_path,gt_path) in [("Easy16", "../Dataset_25/Easy/images/000016.png", "../Dataset_25/Easy/masks/000016.png"), ("Own","own_image.jpg","own_image_mask.png")]:
         img = cv2.imread(img_path)
         gt  = cv2.imread(gt_path, cv2.IMREAD_GRAYSCALE) > 127
         print(name, "manual:", iou(segment_combined(img, blue_s_min=75, param2=30), gt), "best:", iou(segment_combined(img, blue_s_min=best_s, param2=best_p), gt))
