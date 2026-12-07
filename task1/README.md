@@ -351,3 +351,15 @@ useful region of the ROCs and include the hand-picked defaults). Each cell is th
 
 [1] C. Rother, V. Kolmogorov, A. Blake, "GrabCut: Interactive Foreground Extraction using Iterated
 Graph Cuts", *ACM Transactions on Graphics (SIGGRAPH)*, 2004.
+
+## Acknowledgement of LLM use
+
+This task was developed with the help of an LLM, Claude (Anthropic), used as coding assistant.
+
+**Made by the help of LLM**
+- `make_gt.py` (click-to-annotate tool used to make the ground truth of our own image).
+- overlay strips with ground truth in red and prediction in green.
+- The failure-case analysis and the drafting of this README.
+
+All results were run and checked by the group memebrs, and the final design decisions were ours.
+---
