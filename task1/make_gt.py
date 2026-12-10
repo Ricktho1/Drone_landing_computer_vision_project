@@ -4,11 +4,9 @@ import os
 import cv2
 import numpy as np
 
-MAX_W, MAX_H = 1600, 900          # shrink the display window if the image is bigger
-
+MAX_W, MAX_H = 1600, 900        
 
 def build_mask(shape, pts, mode):
-    """Filled mask (0/255) from the clicked points, in full-resolution coordinates."""
     mask = np.zeros(shape[:2], dtype=np.uint8)
     if mode == "ellipse" and len(pts) >= 5:
         ellipse = cv2.fitEllipse(np.array(pts, dtype=np.float32))
@@ -16,7 +14,6 @@ def build_mask(shape, pts, mode):
     elif mode == "polygon" and len(pts) >= 3:
         cv2.fillPoly(mask, [np.array(pts, dtype=np.int32)], 255)
     return mask
-
 
 def main():
     parser = argparse.ArgumentParser()

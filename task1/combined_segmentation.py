@@ -3,8 +3,8 @@ import numpy as np
 from color_segmentation import segment_color
 from hough_circles import segment_hough
 
-def segment_combined(img, blue_s_min=75, param2=30, tol=0.3, band=0.08, show=False, name="Combined"):
-    cmask = segment_color(img, blue_s_min=blue_s_min)
+def segment_combined(img, blue_s_min=75, param2=30, tol=0.3, band=0.08, show=False, name="Combined", ao="earth"):
+    cmask = segment_color(img, blue_s_min=blue_s_min, ao=ao)
     if cmask.any() == False:
         return segment_hough(img, param2=param2)
 
@@ -43,6 +43,7 @@ def segment_combined(img, blue_s_min=75, param2=30, tol=0.3, band=0.08, show=Fal
         combined = np.hstack([vis, mask_bgr, isolated_ao])
         cv2.namedWindow(name, cv2.WINDOW_NORMAL)
         cv2.resizeWindow(name, 1280,320)
+        cv2.imwrite(f"figures/{name}_result.png", combined)
         cv2.imshow(name, combined)
         cv2.waitKey(0)
 
@@ -86,13 +87,17 @@ def grabcut_refine(img, mask, band=0.08, iters=3):
 
 if __name__ == "__main__":
     from roc_1c import iou
-    img1 = cv2.imread('../Dataset_25/Easy/images/000016.png')
-    img2 = cv2.imread("figures/own_image.jpg")
-    mask1 = segment_combined(img1, show=True,name="dataset")
-    mask2 = segment_combined(img2, show=True, name="own image")
-    gt_dataset = cv2.imread('../Dataset_25/Easy/masks/000016.png', cv2.IMREAD_GRAYSCALE)
-    gt_own_image= cv2.imread('figures/own_image_mask.png', cv2.IMREAD_GRAYSCALE)
+    # img1 = cv2.imread('../Dataset_25/Easy/images/000016.png')
+    # img2 = cv2.imread("figures/own_image.jpg")
+    sun = cv2.imread( '../Dataset_25/gaia/gaia1.jpg') #sun
+    # mask1 = segment_combined(img1, show=True,name="dataset", ao="earth")
+    # mask2 = segment_combined(img2, show=True, name="own image", ao="earth")
+    sun_mask = segment_combined(cv2.imread('../Dataset_25/gaia/gaia1.jpg'), show=True, name="sun", ao="sun")
+    # gt_dataset = cv2.imread('../Dataset_25/Easy/masks/000016.png', cv2.IMREAD_GRAYSCALE)
+    # gt_own_image= cv2.imread('figures/own_image_mask.png', cv2.IMREAD_GRAYSCALE)
+    gt_sun = cv2.imread('../Dataset_25/gaia/gaia1_mask.png', cv2.IMREAD_GRAYSCALE)
     # cv2.imshow("gt",gt)
-    print("IoU Dataset:", iou(mask1, gt_dataset))
-    print("IoU own images:", iou(mask2, gt_own_image))    
+    # print("IoU Dataset:", iou(mask1, gt_dataset))
+    # print("IoU own images:", iou(mask2, gt_own_image))    
+    print("IoU sun:", iou(sun_mask, gt_sun))
     

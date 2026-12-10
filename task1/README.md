@@ -3,7 +3,7 @@
 This folder segments the Astronomical Object (AO, the hanging Earth globe) into a binary mask.
 It covers **1a** (two separate methods: colour thresholding and Hough circles), **1b**
 (combining them, plus GrabCut refinement), **1c** (ROC curves of the 1a methods) and **1d**
-(2-parameter heatmap of the combined method).
+(2-parameter heatmap of the combined method). Section 10 tests the method on a different AO (the Sun).
 
 | File | What it does |
 |---|---|
@@ -13,8 +13,10 @@ It covers **1a** (two separate methods: colour thresholding and Hough circles), 
 | `colour_picker.py` | Trackbar tool used to pick the HSV ranges |
 | `roc_1c.py` | 1c — ROC curves (colour vs Hough); also holds `load_dataset` and `iou` |
 | `heatmap_1d.py` | 1d — mean-IoU heatmap of the combined method over two parameters |
-| `make_gt.py` | Click-to-annotate tool used to make the ground truth for our own photo |
+| `compare1d.py` | 1d — side-by-side figure of the hand-picked vs best parameters |
+| `make_gt.py` | Click-to-annotate tool used to make the ground truth for our own photos |
 | `figures/own_image.jpg`, `figures/own_image_mask.png` | Our own captured photo and its hand-made ground truth |
+| `../Dataset_25/gaia/` | Our three photos of the Sun AO (`gaia1`–`gaia3`) and their hand-made masks |
 | `figures/` | Result figures used below |
 
 ---
@@ -29,7 +31,8 @@ import cv2
 from combined_segmentation import segment_combined
 
 img  = cv2.imread("frame.png")
-mask = segment_combined(img)                 # final method (recommended)
+mask = segment_combined(img)                 # final method (recommended), Earth AO
+mask = segment_combined(img, ao="sun")       # same method, Sun AO
 
 ao_only = cv2.bitwise_and(img, img, mask=mask)
 ```
@@ -46,13 +49,15 @@ Main parameters of `segment_combined`:
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| `blue_s_min` | 75 | Minimum HSV saturation for "ocean blue" (colour stage) |
+| `ao` | `"earth"` | Which AO is in the image: `"earth"` or `"sun"` (selects the HSV ranges) |
+| `blue_s_min` | 75 | Minimum HSV saturation for "ocean blue" (colour stage; only used when `ao="earth"`) |
 | `param2` | 30 | Hough accumulator threshold |
 | `tol` | 0.3 | Hough may search radii within ±30 % of the colour estimate |
 | `band` | 0.08 | Width of the band GrabCut may relabel, as a fraction of the radius |
-| `show`, `name` | `False` | `show=True` opens a window (overlay \| mask \| isolated AO) and waits for a key press |
+| `show`, `name` | `False` | `show=True` opens a window (overlay \| mask \| isolated AO), saves it as `figures/<name>_result.png` and waits for a key press |
 
-The 1a methods are called the same way: `segment_color(img)` and `segment_hough(img)`.
+The 1a methods are called the same way: `segment_color(img, ao=...)` and `segment_hough(img)`
+(Hough uses no colour, so it has no `ao` parameter).
 
 > `segment_combined` only includes GrabCut while the line
 > `mask = grabcut_refine(img, mask, band=band)` inside it is active (not commented out).
@@ -62,10 +67,15 @@ dataset placed next to it as `../Dataset_25/{Easy,Medium,Hard}/{images,masks}/`:
 
 ```bash
 cd task1
-python combined_segmentation.py   # shows Easy/000016 and own image, prints their IoU (same for colour / hough files)
+python combined_segmentation.py   # shows the Sun photo gaia1, prints its IoU (same for colour / hough files)
 python roc_1c.py                  # 1c: sweeps both methods, saves figures/roc_1c.png
 python heatmap_1d.py              # 1d: 6x6 grid, saves figures/heatmap_1d.png (~2 h on all images)
+python compare1d.py               # 1d: hand-picked vs best parameters, saves figures/compare_1d.png
 ```
+
+The Easy/000016 and own-image lines in those three scripts are commented out; uncomment them to rerun
+the Earth results. All three scripts save the Sun result as `figures/sun_result.png`, so each run
+overwrites the previous one.
 
 `load_dataset(every=N)` in `roc_1c.py` uses every N-th image; the figures below use `every=1` (all 355).
 `heatmap_1d.py` caches its grid in `heatmap_grid.npy` — delete that file after changing the grid or `every`.
@@ -85,6 +95,7 @@ update an `inRange` mask live, and the range is tuned until only that colour of 
 | Blue (ocean) | 81 – **120** | 75 – 255 | 95 – **255** | Originally H ≤ 108, V ≤ 167 (picked on Easy/000016 only) |
 | White (clouds) | 49 – 101 | 6 – 106 | 124 – 218 | |
 | Green/brown (land) | 0 – 96 | 7 – 66 | 64 – 130 | Very wide — overlaps the beige walls |
+| Orange/yellow (Sun AO) | 0 – 43 | 45 – 255 | 114 – 255 | Picked on gaia1 only (section 10) |
 
 The blue range had to be **widened after testing on our own photo**: its ocean is brighter
 (V up to ≈ 231) and slightly more violet (H ≈ 106–112) than in Easy/000016, so almost no blue survived
@@ -116,7 +127,7 @@ White and green are only accepted *close to* the blue region.
 
 - **The top cap is cut off.** That part of the globe is clouds and land with no blue, and its colour
   is close to the walls, so the safe zone never reaches it. Growing the zone further lets the walls
-  in before the cap is recovered (Easy/000016: `roi_grow` 20 → IoU 0.857, 60 → 0.809, 120 → 0.637).
+  in before the cap is recovered (Easy/000016: `roi_grow` 20 → IoU 0.879, 60 → 0.792, 120 → 0.610).
 - **White and green are not distinctive.** On Easy/000016 the green range alone covers only 2.6 % of
   the globe but 36 % of the background (FPR 0.36); white/green are only usable *because* of the blue anchor.
 - **The outline is a polygon**, not a circle (convex hull).
@@ -230,7 +241,7 @@ How it is used here:
   walls with similar colours.
 - Increasing `iters` beyond 3–5 does not help: the colour models stop changing, it only costs time.
 
-| Easy/000016 (IoU **0.994**) | Own image (IoU **0.946**) |
+| Easy/000016 (IoU **0.994**) | Own image (IoU **0.945**) |
 |---|---|
 | ![](figures/combined_grabcut_easy016.png) | ![](figures/combined_grabcut_own.png) |
 
@@ -241,6 +252,9 @@ How it is used here:
 ![Easy/000035: prediction (green) lands on the skylight instead of the globe (red)](figures/failure_easy035.png)
 
 **Easy/000035 (and similar Easy/000040): the method locks onto the wrong place.**
+
+*This is with the hand-picked parameters. The best parameters from 1d (section 9) fix Easy/000035
+(IoU 0.000 → 0.991) but not Easy/000040 (0.000 → 0.086).*
 
 - The globe is small (3.4 % of the image) and seen from below, so mostly the white south pole is visible;
   only ≈ 11 % of its pixels are blue, as small scattered specks.
@@ -343,8 +357,76 @@ useful region of the ROCs and include the hand-picked defaults). Each cell is th
   radius range, so false circles are rare and a low threshold is safe. High values (60–80) hurt because
   Hough then often finds no circle and the method falls back to the colour mask alone.
 - **The hand-picked setting is close to optimal** (−0.024 mean IoU), and it lies in the flat, robust
-  region of the map. The best cell also improves our own image (0.945 → 0.973) and does not change
-  Easy/000016, so the improvement is not specific to the test set.
+  region of the map. The best cell also improves our own image (0.945 → 0.973), which was not part of the
+  search, and does not change Easy/000016.
+
+### Hand-picked vs best parameters (`compare1d.py`)
+
+![Hand-picked (left) vs best (right) parameters](figures/compare_1d.png)
+
+*Left: hand-picked (`blue_s_min=75`, `param2=30`). Right: best (`blue_s_min=100`, `param2=20`).
+Top: own image. Bottom: Easy/000036. Red = ground truth, green = prediction.*
+
+| Image | Hand-picked | Best |
+|---|---|---|
+| Own image | 0.946 | **0.973** |
+| Easy/000036 | 0.027 | **0.945** |
+
+IoU can differ by about 0.001 between runs.
+
+- **Own image:** both settings find the globe. The hand-picked mask extends below it onto the bright
+  floor; the best one follows the bottom edge more closely.
+- **Easy/000036:** the hand-picked setting puts the circle in the wrong place, while the best one finds
+  the globe. The likely reason is that the higher `blue_s_min` rejects the pale blue of the skylight.
+
+**The best pair is only best on average:**
+
+| Level | Images | Hand-picked | Best |
+|---|---|---|---|
+| Easy | 85 | 0.807 | **0.883** |
+| Medium | 115 | **0.806** | 0.779 |
+| Hard | 155 | 0.582 | **0.617** |
+
+- **Easy gains the most**, almost entirely from Easy/000035–000049 (globe seen from below, against the
+  skylight). All 15 fail with the hand-picked setting; 8 reach IoU ≥ 0.86 with the best one, 7 still fail.
+- **Medium gets worse**, so Easy/000036 is an extreme example and not the typical gain.
+
+---
+## 10. Testing on a different AO: the Sun
+
+The AO may be replaced by one that looks different, and the colour stage was built for the Earth's blue.
+We tested this on three of our own photos of a Sun AO (`Dataset_25/gaia/`).
+
+**What changed:** only the colour stage, through `ao="sun"`. The orange/yellow range replaces blue as
+the anchor, and the white/green step is skipped. Hough, GrabCut and all other parameters are unchanged.
+The Sun range was picked on gaia1, so gaia2 and gaia3 were not used for tuning.
+
+![Sun AO: red = ground truth, green = prediction](figures/sun_comparison.png)
+
+*Rows: gaia1, gaia2, gaia3. Red = ground truth, green = prediction; the number is the IoU.*
+
+| Method | gaia1 | gaia2 | gaia3 | Mean IoU |
+|---|---|---|---|---|
+| Combined, Earth colours (no change) | 0.194 | 0.181 | 0.279 | 0.218 |
+| Hough only | 0.939 | 0.968 | 0.969 | 0.959 |
+| Colour only, Sun range | 0.989 | 0.985 | 0.989 | 0.988 |
+| **Combined, Sun range** | **0.991** | **0.992** | **0.987** | **0.990** |
+
+**Observations**
+
+- **The Earth colours fail on the Sun.** There is no blue on it, so the bluish background becomes the
+  anchor and the combined method segments the wrong region.
+- **Changing the colour range is enough.** The mean IoU rises from 0.218 to 0.990, and the two photos
+  not used for picking the range score as well as gaia1.
+- **The Earth's white/green step must be skipped.** With it on, grey walls around the Sun were added and
+  colour-only IoU dropped to 0.854; the combined method still reached 0.989 because GrabCut removed them.
+- **Hough needs no change**, as it only uses shape. It is slightly lower because the globe is not a
+  perfect circle in the image (on gaia1 the circle misses the bottom edge).
+- **Colour alone is almost as good as the combined method here.** The Sun is one orange colour on a dark
+  grey background, which is an easier case than the Earth.
+
+**Limitations:** only three photos, all with a dark, contrasting background. The AO type must also be
+selected by hand, and any other AO would need its own HSV range.
 
 ---
 ## References
@@ -357,9 +439,9 @@ Graph Cuts", *ACM Transactions on Graphics (SIGGRAPH)*, 2004.
 This task was developed with the help of an LLM, Claude (Anthropic), used as coding assistant.
 
 **Made by the help of LLM**
-- `make_gt.py` (click-to-annotate tool used to make the ground truth of our own image).
-- overlay strips with ground truth in red and prediction in green.
+- `make_gt.py` (click-to-annotate tool used to make the ground truth of our own images).
+- overlay strips with ground truth in red and prediction in green, and the Sun comparison figure and IoU values (section 10).
 - The failure-case analysis and the drafting of this README.
 
-All results were run and checked by the group memebrs, and the final design decisions were ours.
+All results were run and checked by the group members, and the final design decisions were ours.
 ---
