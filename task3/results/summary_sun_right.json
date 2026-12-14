@@ -1,0 +1,32 @@
+{
+ "session": "sun",
+ "side": "right",
+ "desc": "side view, Sun AO",
+ "frames": 15786,
+ "duration_s": 618.0776999999999,
+ "fps_median": 31.24999999996181,
+ "frame_interval_median_s": 0.03200000000003911,
+ "proc_mean_s": 0.10980835552388192,
+ "proc_p50_s": 0.117173,
+ "proc_p99_s": 0.20215224999999998,
+ "proc_max_s": 0.331394,
+ "frac_faster_than_next_frame": 0.07785379450145699,
+ "valid_frac": 0.9980995819080197,
+ "npts_median": 115.0,
+ "omega_median_deg_s": 0.834596107488338,
+ "omega_mean_deg_s": 0.8235901185098414,
+ "omega_p10_deg_s": 0.5978212986505254,
+ "omega_p90_deg_s": 1.0188994414480699,
+ "total_angle_deg": 510.574412514571,
+ "period_mean_omega_s": 437.11063538664615,
+ "cycles_offline_median_s": 424.5358490449609,
+ "cycles_offline_min_s": 414.2262454965694,
+ "cycles_offline_max_s": 432.0761227455826,
+ "period_cycle_last_s": 413.128,
+ "axis_end": [
+  0.0215517,
+  0.992558,
+  -0.119848
+ ],
+ "recurrence_period_s": null
+}

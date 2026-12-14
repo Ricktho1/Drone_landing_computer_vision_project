@@ -1,0 +1,22 @@
+{
+ "f x 0.9": {
+  "omega_median_deg_s": 0.8250687683184295,
+  "cycle_median_s": 429.1696833992613,
+  "period_mean_omega_s": 441.7135193366698
+ },
+ "nominal": {
+  "omega_median_deg_s": 0.8377291273458976,
+  "cycle_median_s": 421.38242917102735,
+  "period_mean_omega_s": 434.49132968584576
+ },
+ "f x 1.1": {
+  "omega_median_deg_s": 0.8495287424022946,
+  "cycle_median_s": 414.60837326188016,
+  "period_mean_omega_s": 428.5259748838232
+ },
+ "orthographic": {
+  "omega_median_deg_s": 0.9802339051950744,
+  "cycle_median_s": 359.4231144416981,
+  "period_mean_omega_s": 372.2235100808453
+ }
+}

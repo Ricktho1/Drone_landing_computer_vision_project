@@ -1,0 +1,31 @@
+{
+ "name": "stereo_sun",
+ "sync": "shared clock (one capture program, timestamps.csv)",
+ "offset_s": 0.0,
+ "overlap_s": 618.0586999999999,
+ "omega_A_median_deg_s": 0.8382773613220535,
+ "omega_B_median_deg_s": 0.834289575067943,
+ "diff_mean_deg_s": 0.004705890534888965,
+ "diff_rms_deg_s": 0.010102288800331751,
+ "diff_rel_rms": 0.012051248508488117,
+ "omega_corr": 0.9982925828864695,
+ "residual_lag_s": 0.10000000000028564,
+ "cycle_A_median_s": 421.37983788942563,
+ "cycle_B_median_s": 424.5358490449609,
+ "period_last_A_s": 411.198,
+ "period_last_B_s": 413.128,
+ "axis_A_cam": [
+  0.0187424,
+  0.991636,
+  -0.127696
+ ],
+ "axis_B_cam": [
+  0.0215517,
+  0.992558,
+  -0.119848
+ ],
+ "labels": [
+  "sun left",
+  "sun right"
+ ]
+}

@@ -1,0 +1,10 @@
+# raw archives and their extracted contents (too large for git)
+*.zip
+data/
+__pycache__/
+*.pyc
+
+# 30-min standalone recording added at the repo root (raw data)
+/video.mp4
+/recording.json
+/timestamps.csv
