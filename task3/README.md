@@ -66,7 +66,7 @@ python recurrence_period.py --session side sun sun30          # 3c: second metho
 python manual_timestamps.py annotate --session sun30          # 3b: make / redo the manual marks
 python manual_timestamps.py check --session sun30             # 3b: cross-check the marks (--frac 0.8 for bottom)
 python benchmark.py                                          # 3d: timing, visualisation off and on
-python compare_views.py --pair sun                           # 3f: simultaneous stereo pair
+python compare_views.py --pair sun                           # 3f: simultaneous stereo pair (also side, above, bottom, bottom2)
 python make_figures.py                                       # figures + tables
 ```
 
@@ -80,8 +80,8 @@ Notes on this machine:
   repository root). Install Git LFS (`git lfs install`) before cloning, or run `git lfs pull` afterwards.
   To skip the videos: `GIT_LFS_SKIP_SMUDGE=1 git clone ...`. GitHub LFS refuses files over 2 GB, so the
   4 GB `video.mp4` is stored as two byte-exact parts (`video.mp4.part00`, `.part01`, made with `split`);
-  `common.py` joins them into `video.mp4` on first use and checks the result against `video.mp4.sha256`. Only the data used are included: the left
-  camera of every session and the right camera of `side`, `bottom` and `sun` (used in 3f). The rest of
+  `common.py` joins them into `video.mp4` on first use and checks the result against `video.mp4.sha256`. Only the data used are included: both
+  cameras of the five stereo sessions (left for 3a–3e, both for 3f) and the 30-min take. The rest of
   the original zips (`recordings (1).zip`, `OneDrive_2026-12-04 1.zip`, `stereo_pairs-...zip`) is not.
 
 ## 2. Data used
@@ -463,23 +463,30 @@ out that the hand covers only the **left** lens, so there is no shared event and
 (20.4 s) is meaningless. The sync event must be visible to both cameras, and the residual-lag check is
 what catches such a failure.
 
-### 8.3 Left vs right camera, simultaneous (`compare_views.py --pair side|bottom|sun`)
+### 8.3 Left vs right camera, simultaneous (`compare_views.py --pair side|above|bottom|bottom2|sun`)
 
 | Pair | Overlap | ω median L / R (deg/s) | RMS difference of 10 s medians | Correlation of ω(t) | Residual lag | Turn L / R (median, s) | Axis L / R (camera frame) |
 |---|---|---|---|---|---|---|---|
 | Earth side | 601 s | 0.853 / 0.877 | 0.108 deg/s (12.7 %) | 0.944 | 0.0 s | 352.3 / 349.0 | (0.10, −0.99, −0.07) / (0.13, −0.99, −0.04) |
 | Earth bottom | 721 s | 0.998 / 0.997 | 0.125 deg/s (12.6 %) | 0.939 | 2.1 s | 352.6 / 357.6 | ±(0.05, −0.88, −0.47) / ±(−0.03, 0.90, 0.44) |
+| Earth above (oblique) | 521 s | 0.649 / 0.644 | 0.051 deg/s (7.8 %) | 0.992 | −0.4 s | 393.8 / 392.7 | (−0.13, −0.90, −0.41) / (−0.14, −0.92, −0.37) |
+| Earth bottom2 (tilted) | 667 s | 0.872 / 0.867 | 0.043 deg/s (4.9 %) | 0.990 | 0.1 s | 476.6 / 478.5 | (−0.04, 0.86, 0.51) / (−0.04, 0.87, 0.49) |
 | Sun side | 618 s | 0.838 / 0.834 | 0.010 deg/s (1.2 %) | 0.998 | 0.1 s | 421.4 / 424.5 | (0.02, 0.99, −0.13) / (0.02, 0.99, −0.12) |
 
 | Earth, side, left vs right | Sun, left vs right |
 |---|---|
 | ![](figures/views_stereo_side.png) | ![](figures/views_stereo_sun.png) |
 
-- The two cameras give the **same spin axis** (the bottom-view axes differ only in sign) and periods
-  within 0.9–1.4 %.
-- The **Sun pair is almost identical** (1.2 %). The Earth pairs differ by 12.6 % RMS over 10 s, and the
-  differences are spikes at the moments the AO swings: each camera's circle tracker reacts slightly
-  differently to the swing. Over a full turn this averages out (0.9–1.4 %).
+The other pairs: [above](figures/views_stereo_above.png), [bottom](figures/views_stereo_bottom.png),
+[bottom2](figures/views_stereo_bottom2.png).
+
+- In all five sessions the two cameras give the **same spin axis** (the bottom-view axes differ only in
+  sign) and median turn durations within 0.3–1.4 %.
+- The **Sun pair is almost identical** (1.2 %). The level Earth side pair and the close bottom pair differ
+  by about 12.6 % RMS over 10 s, and the differences are spikes at the moments the AO swings: each
+  camera's circle tracker reacts slightly differently to the swing. Over a full turn this averages out
+  (0.9–1.4 %). The two more distant, inclined Earth views (`above`, `bottom2`) are steadier (4.9–7.8 % RMS,
+  correlation 0.99), consistent with the swing appearing smaller there.
 - A residual lag of 0–2 s confirms the shared-clock synchronisation.
 
 ### 8.4 Different perspectives (same AO, same evening, not simultaneous)
