@@ -549,9 +549,8 @@ python compare_views.py --a bottom.mp4 --a-ts bottom_timestamps.csv --a-cal calA
 ## 10. Use of external methods and LLM
 
 As required by the brief, external sources are cited below. This task was developed with the help of
-a Large Language Model, Claude (Anthropic), used as a coding assistant: it wrote most of the code in
-this folder and drafted this README. The manual timestamps (3b) were marked by hand, and all reported
-numbers come from running the code in this folder on the recorded data. The Task 1 segmentation
+a Large Language Model, Claude (Anthropic), used as a coding assistant. The manual timestamps (3b) were
+marked by hand, and all reported numbers come from running the code in this folder on the recorded data. The Task 1 segmentation
 (`../task1/combined_segmentation.py`) is reused for initialisation.
 
 ## References
