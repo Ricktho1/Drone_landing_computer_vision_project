@@ -1,0 +1,32 @@
+{
+ "session": "bottom",
+ "side": "right",
+ "desc": "bottom view, close, looking up",
+ "frames": 9864,
+ "duration_s": 721.2568000000001,
+ "fps_median": 14.084507042259565,
+ "frame_interval_median_s": 0.07099999999996953,
+ "proc_mean_s": 0.14341592025547442,
+ "proc_p50_s": 0.1436895,
+ "proc_p99_s": 0.21314505000000006,
+ "proc_max_s": 0.317697,
+ "frac_faster_than_next_frame": 0.014598540145985401,
+ "valid_frac": 0.9991889699918897,
+ "npts_median": 109.0,
+ "omega_median_deg_s": 1.0016333582918024,
+ "omega_mean_deg_s": 0.9418658099003451,
+ "omega_p10_deg_s": 0.42729330248022623,
+ "omega_p90_deg_s": 1.398005560963306,
+ "total_angle_deg": 679.9596110367914,
+ "period_mean_omega_s": 382.22005323464293,
+ "cycles_offline_median_s": 357.5570498868341,
+ "cycles_offline_min_s": 350.7003698214157,
+ "cycles_offline_max_s": 434.87973734102314,
+ "period_cycle_last_s": 433.001,
+ "axis_end": [
+  -0.031915,
+  0.897879,
+  0.439085
+ ],
+ "recurrence_period_s": null
+}

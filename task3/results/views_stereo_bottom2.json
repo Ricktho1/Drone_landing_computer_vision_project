@@ -1,0 +1,31 @@
+{
+ "name": "stereo_bottom2",
+ "sync": "shared clock (one capture program, timestamps.csv)",
+ "offset_s": 0.0,
+ "overlap_s": 666.6207,
+ "omega_A_median_deg_s": 0.8724485642236559,
+ "omega_B_median_deg_s": 0.8672231891320628,
+ "diff_mean_deg_s": 0.0006713434565817693,
+ "diff_rms_deg_s": 0.0431553074202396,
+ "diff_rel_rms": 0.049464586440853546,
+ "omega_corr": 0.9897455250184578,
+ "residual_lag_s": 0.10000000000028564,
+ "cycle_A_median_s": 476.58133781703003,
+ "cycle_B_median_s": 478.465672588323,
+ "period_last_A_s": 497.636,
+ "period_last_B_s": 499.283,
+ "axis_A_cam": [
+  -0.0424249,
+  0.859094,
+  0.510057
+ ],
+ "axis_B_cam": [
+  -0.044492,
+  0.870975,
+  0.489309
+ ],
+ "labels": [
+  "bottom2 left",
+  "bottom2 right"
+ ]
+}

@@ -1,0 +1,5 @@
+{
+ "cpu": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+ "python": "3.10.14",
+ "opencv": "4.10.0"
+}

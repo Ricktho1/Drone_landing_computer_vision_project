@@ -1,0 +1,47 @@
+{
+  "role": "standalone",
+  "view": "6",
+  "laptop": "Abdullahs-Asus",
+  "camera_index": 0,
+  "size": [
+    1280,
+    800
+  ],
+  "schedule": {
+    "take": "3b_30mins_20261208_184439",
+    "start": 201241.8717646,
+    "stop": 203041.8717646,
+    "lossless": false
+  },
+  "sync_at_start": {
+    "offset_ms": 0.0,
+    "rtt_ms": 0.0,
+    "n": 0,
+    "state": "standalone",
+    "synced": true
+  },
+  "calibration": "..\\..\\camera_calibration.npz",
+  "camera_fps_at_start": 30.47,
+  "video": "video.mp4",
+  "video_fps": 30,
+  "started": "2026-12-08 18:44:39.746",
+  "sync_at_end": {
+    "offset_ms": 0.0,
+    "rtt_ms": 0.0,
+    "n": 0,
+    "state": "standalone",
+    "synced": true
+  },
+  "sync_events": [],
+  "stopped_at": 203041.8717646,
+  "stopped": "2026-12-08 19:14:49.790",
+  "frames": 54001,
+  "video_seconds": 1800.0333333333333,
+  "camera_frames": 54000,
+  "repeated": 3763,
+  "skipped": 3762,
+  "dropped": 0,
+  "first_t_s": 0.00184910002280958,
+  "last_t_s": 1799.994293100026,
+  "mean_fps": 29.99957037597426
+}
