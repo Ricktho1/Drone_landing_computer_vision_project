@@ -1,0 +1,4 @@
+session,landmark,start_s,marked_end_s,manual_period_s,corr_at_marked_end,best_end_s,corr_best,corr_period_s,diff_s
+sun30,black_dot,56.978,450.562,393.6,0.889,451.570,0.904,394.6,-1.0
+sun30,black_dot,450.562,947.310,496.7,0.786,943.295,0.845,492.7,+4.0
+sun30,black_dot,947.310,1414.412,467.1,0.815,1417.426,0.839,470.1,-3.0

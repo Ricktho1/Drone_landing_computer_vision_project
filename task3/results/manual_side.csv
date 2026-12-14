@@ -1,5 +1,3 @@
 session,landmark,frame,time_s,by
-side,australia_west_coast_at_x46,1175,63.311,Claude (visual inspection of zoomed frame strips) - TO BE VERIFIED by a person
-side,australia_west_coast_at_x46,7643,421.026,Claude (visual inspection of zoomed frame strips) - TO BE VERIFIED by a person
-side,australia_west_coast_at_x70,1225,65.998,Claude (visual inspection of zoomed frame strips) - TO BE VERIFIED by a person
-side,australia_west_coast_at_x70,7672,422.622,Claude (visual inspection of zoomed frame strips) - TO BE VERIFIED by a person
+side,feature4_point,2088,112.375,person
+side,feature4_point,8874,489.747,person

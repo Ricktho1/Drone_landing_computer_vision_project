@@ -1,6 +1,6 @@
 """Task 3b - manual inspection of the rotation cycle.
 
-Two tools:
+Three tools:
 
 1. Interactive annotator (for a person at the screen):
        python manual_timestamps.py annotate --session side
@@ -14,6 +14,10 @@ Two tools:
 2. Contact sheets (what was used for the preliminary marks, viewing frames as images):
        python manual_timestamps.py strip --session side --t0 400 --t1 420 --step 1 --region lower
    Saves figures/manual_strip_<session>_<t0>-<t1>.jpg: zoomed AO crops with the meridian drawn.
+
+3. Cross-check of the marks by image correlation (start frame vs frames around the marked end):
+       python manual_timestamps.py check --session side             (--frac 0.8 for the bottom view)
+   Saves results/manual_check_<session>.csv and figures/manual_check_<session>.jpg.
 
 Periods are the differences between consecutive marks of the same landmark (column `landmark`).
 """
@@ -161,9 +165,75 @@ def manual_periods(name):
     return out
 
 
+def check(name, win=30.0, step=1.0, frac=0.6, side="left"):
+    """Cross-check each manual turn (start mark -> next mark of the same landmark) by image correlation.
+
+    The central part of the AO (radius frac*r around the tracked centre) at the start mark is compared
+    with the same region in frames within +-win s of the marked end (normalised cross-correlation, a
+    +-20 px shift allowed for swing). The frame with the highest correlation is where the AO looks the
+    same as at the start, i.e. one full turn later. Writes results/manual_check_<session>.csv and
+    figures/manual_check_<session>.jpg (per turn: start | marked end | best-correlation frame)."""
+    s = C.session(name, side)
+    ts = s["ts"]
+    cap = cv2.VideoCapture(s["video"])
+    ok, f = cap.read()
+    init = C.init_circle(f, s["ao"])
+    track = circle_track(name, side)
+
+    def crop(t):
+        i = int(np.argmin(abs(ts - t)))
+        cap.set(cv2.CAP_PROP_POS_FRAMES, i)
+        ok, f = cap.read()
+        cx, cy, r = circle_at(track, ts[i], init)
+        R = int(r * frac)
+        pad = cv2.copyMakeBorder(f, 2 * R, 2 * R, 2 * R, 2 * R, cv2.BORDER_CONSTANT)
+        return pad[int(cy) + R:int(cy) + 3 * R, int(cx) + R:int(cx) + 3 * R].copy(), ts[i]
+
+    def tile(img, label):
+        img = cv2.resize(img, (360, 360))
+        cv2.line(img, (180, 0), (180, 360), (0, 255, 255), 1)
+        cv2.putText(img, label, (5, 350), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+        return img
+
+    rows, strips = [], []
+    marks = load_manual(name)
+    for lm in sorted(set(r["landmark"] for r in marks)):
+        t = sorted(float(r["time_s"]) for r in marks if r["landmark"] == lm)
+        for ta, tb in zip(t[:-1], t[1:]):
+            ref, _ = crop(ta)
+            g0 = cv2.cvtColor(ref, cv2.COLOR_BGR2GRAY).astype(np.float32)
+            scores = []
+            for tq in np.arange(tb - win, tb + win + 1e-6, step):
+                c, tt = crop(tq)
+                g = cv2.resize(cv2.cvtColor(c, cv2.COLOR_BGR2GRAY).astype(np.float32), g0.shape[::-1])
+                scores.append((tt, float(cv2.matchTemplate(g, g0[20:-20, 20:-20], cv2.TM_CCOEFF_NORMED).max())))
+            sc = np.array(scores)
+            k = int(sc[:, 1].argmax())
+            at_mark = float(sc[np.argmin(abs(sc[:, 0] - tb)), 1])
+            rows.append(dict(session=name, landmark=lm, start_s=f"{ta:.3f}", marked_end_s=f"{tb:.3f}",
+                             manual_period_s=f"{tb - ta:.1f}", corr_at_marked_end=f"{at_mark:.3f}",
+                             best_end_s=f"{sc[k, 0]:.3f}", corr_best=f"{sc[k, 1]:.3f}",
+                             corr_period_s=f"{sc[k, 0] - ta:.1f}", diff_s=f"{tb - sc[k, 0]:+.1f}"))
+            cb, _ = crop(sc[k, 0])
+            ce, _ = crop(tb)
+            strips.append(np.hstack([tile(ref, f"start {ta:.1f}s"),
+                                     tile(ce, f"marked end {tb:.1f}s c={at_mark:.2f}"),
+                                     tile(cb, f"best {sc[k, 0]:.1f}s c={sc[k, 1]:.2f}")]))
+            print(f"{name} {lm}: manual {tb - ta:.1f} s (corr {at_mark:.2f}), "
+                  f"image correlation {sc[k, 0] - ta:.1f} s (corr {sc[k, 1]:.2f}), diff {tb - sc[k, 0]:+.1f} s")
+    out = os.path.join(C.HERE, "results", f"manual_check_{name}.csv")
+    with open(out, "w", newline="") as fh:
+        w = csv.DictWriter(fh, list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    cv2.imwrite(os.path.join(C.HERE, "figures", f"manual_check_{name}.jpg"), np.vstack(strips))
+    return rows
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["annotate", "strip"])
+    ap.add_argument("mode", choices=["annotate", "strip", "check"])
+    ap.add_argument("--frac", type=float, default=0.6, help="check: fraction of the radius compared")
     ap.add_argument("--session", required=True, choices=list(C.SESSIONS))
     ap.add_argument("--t0", type=float, default=0)
     ap.add_argument("--t1", type=float, default=60)
@@ -173,5 +243,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.mode == "annotate":
         annotate(a.session)
+    elif a.mode == "check":
+        check(a.session, frac=a.frac)
     else:
         strip(a.session, a.t0, a.t1, a.step, a.cols, a.region)

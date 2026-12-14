@@ -13,19 +13,24 @@ method (`recurrence_period.py`) and manual timestamps check it.
 
 | | Earth AO, 27/11 (side view) | Sun AO, 03/12 | Sun AO, 08/12 (30-min take) |
 |---|---|---|---|
-| Manual, one turn (3b) | **357.7 s**, 356.6 s | **438.0 s**, 440.0 s | **393.6, 496.7, 467.1 s** (3 turns in a row) |
-| Appearance recurrence, same turn (3c) | 357.8 s | 438.9 s | 393.9, 496.1, 468.5 s |
-| Feature flow, same turn (3c, from the 3e pipeline) | 346.5 s (−3.1 %) | 429.3 s (−2.0 %) | 379.5, 482.5, 459.1 s (−3.6 to −1.7 %) |
+| Manual, one turn (3b) | **377.4 s** ⚠ (image check: 357.4 s) | **435.6 s** | **393.6, 496.7, 467.1 s** (3 turns in a row) |
+| Appearance recurrence, same turn (3c) | 359.1 s | 438.0 s | 393.9, 496.1, 468.5 s |
+| Feature flow, same turn (3c, from the 3e pipeline) | 339.9 s (−5.3 % vs recurrence) | 427.5 s (−1.9 %) | 379.5, 482.5, 459.1 s (−3.6 to −1.7 %) |
 | Processing time per frame (3d/3e) | 14.0 ms (frame interval 53.5 ms) | 12.8 ms (frame interval 31.5 ms) | 12.9 ms (frame interval 32.1 ms) |
 
 - **The cycle time varies.** Within one 30-min recording, consecutive turns took 393.6 → 496.7 →
-  467.1 s (manual), i.e. up to about 25 %. Between recordings it ranged from 357 s (Earth, 27/11) to 394–497 s
+  467.1 s (manual), i.e. up to about 25 %. Between recordings it ranged from about 360–383 s (Earth, 27/11) to 394–497 s
   (Sun, 03/12 and 08/12). The instantaneous spin rate varies much more, between about 0.35 and 1.3 deg/s
   within a single turn (figures below). The AO does not turn at a constant speed.
-- **Appearance recurrence agrees with the manual marks to within 1.4 s on every manually measured
-  turn.** It is the most accurate method, but it needs a full turn of video before it can answer.
+- **Appearance recurrence agrees with the manual marks to within 1.4 s on the three sun30 turns, 2.4 s
+  on sun and 4.9 s on the Earth bottom view.** On the Earth side view the manual turn (377.4 s) is
+  18 s longer than recurrence (359.1 s); a direct image-correlation check of the marked frames
+  (`manual_timestamps.py check`, section 4) finds the same turn to be 357.4 s, so the side end mark is
+  most likely late. Recurrence is the most accurate automatic method, but it needs a full turn of video
+  before it can answer.
 - **The real-time feature-flow method** gives an angular velocity for every frame from 1 s after
-  start-up. Over a full turn it is 1.7–3.6 % short on side views and 8–9 % short on the close bottom view
+  start-up. Over a full turn it is 1.7–3.6 % short on the Sun views, 5 % short on the Earth side view (against
+  recurrence) and 9 % short on the close bottom view
   (explained in 3c). It processes frames 2.5–5× faster than they arrive.
 - **For Task 4 (Person B):** ω = 2π / T. With the latest data (Sun AO, 08/12, mean of the three
   manual turns, 452.5 s): **ω = 0.0139 rad/s = 0.796 deg/s**. Over 08/12 the turn varied from 393.6 to
@@ -41,7 +46,7 @@ method (`recurrence_period.py`) and manual timestamps check it.
 | `rotation_estimator.py` | **3e core**: `RotationEstimator.process(frame, t)` returns ω for the current frame. The CLI prints `FPS: x / Processing time: y` for every frame. Works on a file or a live camera |
 | `analyse_session.py` | 3c/3d: runs the 3e estimator over a whole video, saves `results/rt_<session>_<side>.csv` and `summary_*.json` |
 | `recurrence_period.py` | 3c, second method: period from appearance recurrence (self-similarity of the normalised AO image) |
-| `manual_timestamps.py` | 3b: interactive annotator (keys to step through the video and mark a landmark) and zoomed contact sheets |
+| `manual_timestamps.py` | 3b: interactive annotator (keys to step through the video and mark a landmark), zoomed contact sheets, and an image-correlation cross-check of the marks |
 | `benchmark.py` | 3d/3e timing evidence, with visualisation off and on |
 | `compare_views.py` | 3f: two cameras, four ways to synchronise them, comparison plots |
 | `sensitivity.py` | How much the period depends on the camera intrinsics / projection model |
@@ -58,7 +63,8 @@ python rotation_estimator.py --video any.mp4 --timestamps any_timestamps.csv --a
 
 python analyse_session.py --session side sun sun30           # 3c: whole videos (about 3-10 min each)
 python recurrence_period.py --session side sun sun30          # 3c: second method
-python manual_timestamps.py annotate --session sun30          # 3b: verify / redo the manual marks
+python manual_timestamps.py annotate --session sun30          # 3b: make / redo the manual marks
+python manual_timestamps.py check --session sun30             # 3b: cross-check the marks (--frac 0.8 for bottom)
 python benchmark.py                                          # 3d: timing, visualisation off and on
 python compare_views.py --pair sun                           # 3f: simultaneous stereo pair
 python make_figures.py                                       # figures + tables
@@ -149,7 +155,7 @@ frame ─► grey 640x400 ─► (1) circle tracker ──► AO centre (cx, cy)
 
 | Decision | Evidence |
 |---|---|
-| Perspective lifting with K, not orthographic | Unit test (analytic sphere, 3.00° rotation): perspective recovers **3.03°**, orthographic **3.70°** (+23 %). On real data (`sensitivity.py`, Sun): orthographic gives 359 s per turn against 421 s (−15 %); manual is 438 s. Full side video: orthographic 283 s per turn, perspective 360 s, manual 357 s |
+| Perspective lifting with K, not orthographic | Unit test (analytic sphere, 3.00° rotation): perspective recovers **3.03°**, orthographic **3.70°** (+23 %). On real data (`sensitivity.py`, Sun): orthographic gives 359 s per turn against 421 s (−15 %); manual is 436 s. Full side video: orthographic 283 s per turn, perspective 360 s, recurrence 360 s |
 | Fixed radius in the circle tracker | With a free radius, the right camera's radius drifted from 203 to 180 px (Earth, side) while the left stayed at 210. Left and right periods differed by 8 % (360 vs 325 s) although they film the same moment. With a fixed radius they agree within 1 % (352.3 vs 349.0 s) |
 | Sub-pixel edge fit + smoothing | The first grid-search tracker jittered by ±3–7 px. Since 3 px / 210 px ≈ 0.8°, that is as large as the true rotation in 1 s. Per-frame scatter of ω dropped from σ = 1.1 to 0.21 deg/s |
 | Eigenvector spin axis instead of a running mean of axes | The running mean drifted to the optical axis (0.92 along z) in a side view. The eigenvector axis stays at (0.0, ±1.0, 0.0) for the whole video in both cameras (figure in 3.3) |
@@ -176,24 +182,46 @@ position of the same coastline or crack gives the time of each passage. `manual_
 is an interactive tool for the same job (`a`/`d` step ±1 frame, `j`/`l` ±1 s, `J`/`L` ±10 s,
 space plays, `m` marks, `s` saves).
 
-> **Who made the marks (the `by` column of `results/manual_*.csv`).** The `sun30` marks were made by a
-> group member with `manual_timestamps.py annotate` (`by = person`). The `side`, `bottom` and `sun` marks
-> are preliminary marks made by Claude (the LLM coding assistant) by viewing the zoomed frame strips as
-> images, and are labelled so; they agree with the independent recurrence method to within 1.1 s.
+All marks in `results/manual_*.csv` were made by a group member with `manual_timestamps.py annotate`
+(`by = person`).
 
 | Session | Landmark | Passages (s) | One turn (s) |
 |---|---|---|---|
-| side (Earth) | west-coast tip of Australia at the same image position | 63.3 → 421.0; 66.0 → 422.6 | **357.7**, 356.6 |
-| bottom (Earth) | Patagonia tip; Australia's east cape entering the crop | 8.5 → 392.0; 146.0 → 528.0 | **383.5**, 382.0 |
-| sun (03/12) | black dot at the end of a long dark streak | 8.0 → 446.0; 16.0 → 456.0 | **438.0**, 440.0 |
-| sun30 (08/12) | black dot crossing the meridian (marked by a group member) | 57.0 → 450.6 → 947.3 → 1414.4 | **393.6, 496.7, 467.1** |
+| Session | Landmark | Passages (s) | One turn (s) |
+|---|---|---|---|
+| side (Earth) | a surface feature crossing the meridian | 112.4 → 489.7 | **377.4** |
+| bottom (Earth) | a surface feature crossing the radial line | 61.2 → 444.2 | **382.9** |
+| sun (03/12) | a surface feature crossing the meridian | 25.2 → 460.8 | **435.6** |
+| sun30 (08/12) | black dot crossing the meridian | 57.0 → 450.6 → 947.3 → 1414.4 | **393.6, 496.7, 467.1** |
 
-Reading accuracy is about ±1.5–2 s per passage: at 0.8–1 deg/s a surface point near the centre moves
-only 3–4 px per second.
+Reading accuracy is about ±1.5–2 s per passage in the best case: at 0.8–1 deg/s a surface point near the
+centre moves only 3–4 px per second.
 
-| Side view, turn 1 (top) vs turn 2 (bottom), 1 s steps | Sun AO 03/12, the black dot at the start and end of a turn |
+**Cross-check of the marks** (`python manual_timestamps.py check --session <s>`, results in
+`results/manual_check_<s>.csv`). The central part of the AO at the start mark is correlated with the same
+region in every frame within ±30 s of the marked end (±20 px shift allowed for swing). The best match is
+where the AO looks the same again, i.e. one full turn later. This is a check on the reading, independent
+of both automatic methods of 3c.
+
+| Session | Manual turn (s) | Correlation at the marked end | Best match: turn (s), correlation | Marked end − best (s) |
+|---|---|---|---|---|
+| side | 377.4 | 0.42 | 357.4, 0.92 | **+20.0** |
+| bottom | 382.9 | 0.69 | 376.9, 0.86 | +6.0 |
+| sun | 435.6 | 0.85 | 435.6, 0.85 | 0.0 |
+| sun30 | 393.6 / 496.7 / 467.1 | 0.89 / 0.79 / 0.82 | 394.6 / 492.7 / 470.1, 0.90 / 0.84 / 0.84 | −1.0 / +4.0 / −3.0 |
+
+The Sun marks agree within the ±4 s that the 1 s search step and the flat top of the correlation allow.
+The bottom mark is 6 s (1.6 %) late, acceptable for a view where the AO is cut off by the frame. The
+side end mark is 20 s late: the frames below show that at the marked end (489.7 s) the Arabian peninsula
+has already moved into view, while at 468 s the image matches the start. The swinging, cloud-covered side
+view is the hardest to read by eye. The manual value is reported as measured, and the side comparisons
+in 3c are also given against recurrence.
+
+| Side view: start, marked end, best match | Sun 30-min take, its three turns |
 |---|---|
-| ![](figures/manual_side_australia.jpg) | ![](figures/manual_sun_streak.jpg) |
+| ![](figures/manual_check_side.jpg) | ![](figures/manual_check_sun30.jpg) |
+
+Bottom and sun: [bottom](figures/manual_check_bottom.jpg), [sun](figures/manual_check_sun.jpg).
 
 **Does the cycle time vary? Yes.**
 
@@ -201,8 +229,9 @@ only 3–4 px per second.
   a change of up to about 25 %, far larger than the ±3 s reading uncertainty. The recurrence method
   measures the same three turns independently as 393.9, 496.1 and 468.5 s, so the change is real and
   not a marking error. Because the speed also varies within a turn, a turn's duration depends on where
-  it starts (e.g. a turn starting at 152.5 s lasts about 440 s, one starting at 57 s about 394 s).
-- **Between recordings:** 357 s (Earth, 27/11 19:01), 383 s (Earth, 27/11 19:43), 438–440 s (Sun, 03/12)
+  it starts (by recurrence, a turn starting at 152.5 s lasts about 440 s, one starting at 57 s about 394 s).
+- **Between recordings:** about 357–377 s (Earth, 27/11 19:01; 359 s by recurrence), 383 s (Earth, 27/11
+  19:43), 436 s (Sun, 03/12)
   and 394–497 s (Sun, 08/12).
 - **Within a turn**, the speed changes much more (section 5): the AO speeds up and slows down
   (0.35–1.3 deg/s). The period is an average over these variations.
@@ -239,11 +268,11 @@ peak (section 5.3).*
 
 | Session | View | Video (s) | fps | Manual 3b (s) | Recurrence 3c (s) | Flow, offline per-turn median [min-max] (s) | Flow, causal last turn at end (s) | 2*pi/mean omega (s) | omega 10-90 % (deg/s) | spin axis (camera x,y,z) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| side | side view, level with the AO | 601 | 18.5 | 357.7, 356.6 | 359.9 | 352.3 [341-411] | 419.4 | 418.4 | 0.33-1.34 | +0.10, -0.99, -0.07 |
+| side | side view, level with the AO | 601 | 18.5 | 377.4 | 359.9 | 352.3 [341-411] | 419.4 | 418.4 | 0.33-1.34 | +0.10, -0.99, -0.07 |
 | above | oblique view from an upper floor | 521 | 22.7 | - | no reliable peak | 393.8 [383-406] | 404.9 | 438.1 | 0.38-1.48 | -0.13, -0.90, -0.41 |
-| bottom | bottom view, close, looking up | 721 | 14.1 | 382.0, 383.5 | 377.7 | 352.6 [346-424] | 418.7 | 372.9 | 0.43-1.46 | +0.05, -0.88, -0.47 |
+| bottom | bottom view, close, looking up | 721 | 14.1 | 382.9 | 377.7 | 352.6 [346-424] | 418.7 | 372.9 | 0.43-1.46 | +0.05, -0.88, -0.47 |
 | bottom2 | bottom view, tilted, looking up | 667 | 22.7 | - | 489.5 | 476.6 [441-497] | 497.6 | 437.7 | 0.35-1.21 | -0.04, +0.86, +0.51 |
-| sun | side view, Sun AO | 618 | 31.2 | 438.0, 440.0 | 435.5 | 421.4 [412-430] | 411.2 | 434.5 | 0.61-1.03 | +0.02, +0.99, -0.13 |
+| sun | side view, Sun AO | 618 | 31.2 | 435.6 | 435.5 | 421.4 [412-430] | 411.2 | 434.5 | 0.61-1.03 | +0.02, +0.99, -0.13 |
 | sun30 | side view, Sun AO, 30-min take | 1800 | 31.3 | 393.6, 496.7, 467.1 | 492.4 | 454.2 [376-484] | 436.9 | 442.3 | 0.55-1.06 | +0.01, +1.00, +0.01 |
 
 The columns are 3b manual, 3c method B, 3c method A (median, min and max over all start times), 3e's
@@ -257,31 +286,34 @@ compares the **same turn**, starting at the manual mark (`results/same_turn_tabl
 
 | Session | Landmark | Start (s) | Manual 3b (s) | Flow, same turn (s) | Recurrence, same turn (s) | Flow - manual |
 |---|---|---|---|---|---|---|
-| side | australia_west_coast_at_x46 | 63.3 | 357.7 | 346.5 | 357.8 | -3.1 % |
-| side | australia_west_coast_at_x70 | 66.0 | 356.6 | 346.1 | 357.0 | -3.0 % |
-| bottom | australia_east_cape_enters_crop | 146.0 | 382.0 | 352.2 | 381.6 | -7.8 % |
-| bottom | patagonia_tip_at_0.58_width | 8.5 | 383.5 | 347.5 | 384.6 | -9.4 % |
-| sun | black_dot_left_of_streak_at_x183 | 8.0 | 438.0 | 429.3 | 438.9 | -2.0 % |
-| sun | black_dot_left_of_streak_at_x220 | 16.0 | 440.0 | 428.6 | 439.5 | -2.6 % |
+| side | feature4_point | 112.4 | 377.4 | 339.9 | 359.1 | -9.9 % |
+| bottom | feature3_point | 61.2 | 382.9 | 347.5 | 378.0 | -9.3 % |
+| sun | feature4_point | 25.2 | 435.6 | 427.5 | 438.0 | -1.9 % |
 | sun30 | black_dot | 57.0 | 393.6 | 379.5 | 393.9 | -3.6 % |
 | sun30 | black_dot | 450.6 | 496.7 | 482.5 | 496.1 | -2.9 % |
 | sun30 | black_dot | 947.3 | 467.1 | 459.1 | 468.5 | -1.7 % |
 
-- **Method B agrees with the manual marks within 1.4 s on every turn**, including the 394 → 497 → 467 s change
-  between turns on 08/12. Since the two are independent (one is a person-style landmark reading, the
-  other a whole-image correlation), this is strong mutual validation.
-- **Method A is consistently short**: 1.7–3.6 % on the side and Sun views, 8–9 % on the close bottom
-  view. Both cameras of the rig show it equally, so it comes from the model, not from noise:
+- **Method B agrees with the manual marks within 1.4 s on all three sun30 turns**, including the
+  394 → 497 → 467 s change between turns on 08/12, within 2.4 s on sun and 4.9 s on bottom. Since the two
+  are independent (one is a person's landmark reading, the other a whole-image correlation), this is
+  strong mutual validation.
+- **Side view: method B and the manual mark disagree by 18 s.** The image-correlation check of section 4
+  (357.4 s) sides with method B (359.1 s), so the manual end mark is most likely late; for this session
+  the methods are compared against method B as well.
+- **Method A is consistently short**: 1.7–3.6 % on the Sun views, 5.3 % on the Earth side view (against
+  method B; 9.9 % against the manual mark) and 9 % on the close bottom view. Both cameras of the rig show it equally, so it comes from the model, not from noise:
   - Side view: the AO swings with a period of about 15–20 s (visible as regular spikes in ω in the
     figure below). A horizontal error in the centre looks exactly like extra spin about the vertical
-    axis. Following the centre faster (time constant 0.15 s instead of 0.5 s) moves the side result from
-    346.5 s (−3.1 %) to 365.1 s (+2.1 %), so the truth lies between the two settings. It was not tuned
-    further against the same manual marks that are used to judge it.
+    axis. Following the centre faster (time constant 0.15 s instead of 0.5 s) moves the side result for
+    the turn starting at 63.3 s from 346.5 s to 365.1 s, against 357.8 s by method B (−3.2 % / +2.0 %),
+    so the truth lies between the two settings. It was not tuned further against the references that
+    are used to judge it.
   - Bottom view: the AO subtends about 60° here. Under such strong perspective its outline is an
     ellipse, not a circle, and the top of the AO is cut off by the image. The circle model then
     misplaces the depth of the lifted points. Changing the centre time constant does not change this
     (352.4 vs 347.5 s), consistent with a geometric cause.
-  - Sun (03/12): unchanged by the time constant (429.4 vs 429.3 s). The remaining −2 % is most likely
+  - Sun (03/12): unchanged by the time constant (429.4 vs 429.3 s for the turn starting at 8 s). The
+    remaining −2 % is most likely
     the radius from initialisation (a 2 % smaller radius gives a 2 % larger angle).
 
 ### 5.3 Speed and period over time, per session
@@ -304,8 +336,8 @@ Other sessions: [above](figures/omega_above.png), [bottom](figures/omega_bottom.
   recurrence correlation 0.43. The high-contrast outline on a dark background makes the circle tracker
   very stable.
 - ✅ **Earth AO, side view**: works, but ω shows swing spikes (see above). Recurrence is very clean (0.41).
-- ⚠ **Close bottom view (`bottom`)**: the flow method is 8–9 % short (strong perspective, AO cut off by
-  the frame). Recurrence still works (381.6 vs manual 382.0 s).
+- ⚠ **Close bottom view (`bottom`)**: the flow method is 9 % short (strong perspective, AO cut off by
+  the frame). Recurrence still works (378.0 vs manual 382.9 s, image check 376.9 s).
 - ❌ **Method B on `above`**: only 521 s of video, i.e. ~1.3 turns. A correlation peak needs enough frame
   pairs one turn apart, so there is no reliable peak (best 0.17). It returns "no reliable recurrence"
   instead of a wrong number. An earlier version that took the highest peak returned the edge of its
@@ -448,11 +480,11 @@ what catches such a failure.
 
 | View | Spin axis in the camera frame | Angle to the image vertical | ω jitter (median \|ω − 10 s median\|) | Method A vs manual |
 |---|---|---|---|---|
-| side (level) | (0.10, −0.99, −0.07) | 7° | 0.065 deg/s, plus swing spikes up to +1.5 deg/s | −3 % |
+| side (level) | (0.10, −0.99, −0.07) | 7° | 0.065 deg/s, plus swing spikes up to +1.5 deg/s | −5 % vs recurrence (−10 % vs manual) |
 | above (from upper floor) | (−0.13, −0.90, −0.41) | 25° | 0.042 deg/s | (no manual) |
-| bottom (looking up, close) | (0.05, −0.88, −0.47) | 28° | 0.070 deg/s (AO cut off by the frame) | −8 to −9 % |
+| bottom (looking up, close) | (0.05, −0.88, −0.47) | 28° | 0.070 deg/s (AO cut off by the frame) | −9 % |
 | bottom2 (looking up, tilted) | (−0.04, 0.86, 0.51) | 31° | 0.042 deg/s | (no manual) |
-| *for reference: Sun, level, 03/12 / 08/12* | (0.02, 0.99, −0.13) / (0.01, 1.00, 0.01) | 7° / 1° | 0.013 / 0.004 deg/s | −2 / −1.7 to −3.6 % |
+| *for reference: Sun, level, 03/12 / 08/12* | (0.02, 0.99, −0.13) / (0.01, 1.00, 0.01) | 7° / 1° | 0.013 / 0.004 deg/s | −1.9 / −1.7 to −3.6 % |
 
 - **The geometry is consistent.** The axis is near the image vertical for the level camera and tilts
   25–31° out of the image plane for the cameras looking down (above) or up (bottom, bottom2), as expected
@@ -461,7 +493,7 @@ what catches such a failure.
   motion, which looks like spin about the vertical axis, so it is the most swing-sensitive. A close bottom
   view is insensitive to swing but suffers strong perspective and a cut-off outline. A distant level view
   of a high-contrast AO (Sun) is best.
-- The periods differ between these sessions (357 vs 383 s manual), but they were recorded 40 min apart.
+- The periods differ between these sessions (377 vs 383 s manual; 359 vs 378 s by recurrence), but they were recorded 40 min apart.
   Since the speed varies by up to 25 % from turn to turn and much more within a turn, this cannot be blamed on
   the viewpoint. That is exactly why simultaneous recordings are needed. The rig's left/right pairs show
   that, simultaneously, the methods agree within 1–2 %.
@@ -492,10 +524,10 @@ python compare_views.py --a bottom.mp4 --a-ts bottom_timestamps.csv --a-cal calA
 ## 10. Acknowledgement of LLM use
 
 This task was developed with an LLM, Claude (Anthropic), used as a coding assistant. Claude wrote the
-code in this folder, ran the experiments, produced the figures and drafted this README. It also made
-the **preliminary manual timestamps** (3b) for `side`, `bottom` and `sun` by viewing zoomed frame
-strips; these are labelled in `results/manual_*.csv`. The `sun30` timestamps, from which the ω handed
-to Task 4 is computed, were made by a group member with the annotation tool. The Task 1 segmentation
+code in this folder, ran the experiments, produced the figures and drafted this README. Claude's
+early preliminary manual timestamps were all replaced: every manual timestamp in `results/manual_*.csv`
+(3b) was made by a group member with the annotation tool, and Claude only cross-checked them
+(`manual_timestamps.py check`). The Task 1 segmentation
 (`../task1/combined_segmentation.py`) is used unchanged for initialisation.
 
 ## References
