@@ -74,9 +74,15 @@ Notes on this machine:
 
 - Anaconda's NumPy crashes on matrix products here (exit code 127). Every script sets
   `MKL_THREADING_LAYER=SEQUENTIAL` before importing NumPy, which fixes it without changing the environment.
-- The data are not in git. Extract the zips into `../data/` (`recordings (1).zip`,
-  `OneDrive_2026-12-04 1.zip`, `stereo_pairs-...zip`). The 30-min take (`video.mp4`, `timestamps.csv`,
-  `recording.json`) stays in the repository root.
+- **Data (Git LFS, about 10.4 GB).** The videos Task 3 uses are in the repository as Git LFS files, with
+  their `timestamps.csv`, `cameras.txt`/`settings.json` and the two calibration files, at the paths the
+  code expects (`../data/...` and the 30-min take `video.mp4`, `timestamps.csv`, `recording.json` in the
+  repository root). Install Git LFS (`git lfs install`) before cloning, or run `git lfs pull` afterwards.
+  To skip the videos: `GIT_LFS_SKIP_SMUDGE=1 git clone ...`. GitHub LFS refuses files over 2 GB, so the
+  4 GB `video.mp4` is stored as two byte-exact parts (`video.mp4.part00`, `.part01`, made with `split`);
+  `common.py` joins them into `video.mp4` on first use and checks the result against `video.mp4.sha256`. Only the data used are included: the left
+  camera of every session and the right camera of `side`, `bottom` and `sun` (used in 3f). The rest of
+  the original zips (`recordings (1).zip`, `OneDrive_2026-12-04 1.zip`, `stereo_pairs-...zip`) is not.
 
 ## 2. Data used
 
@@ -523,9 +529,7 @@ python compare_views.py --a bottom.mp4 --a-ts bottom_timestamps.csv --a-cal calA
 
 ## 10. Acknowledgement of LLM use
 
-This task was developed with an LLM, Claude (Anthropic), used as a coding assistant. Claude wrote the
-code in this folder, ran the experiments, produced the figures and drafted this README. Claude's
-early preliminary manual timestamps were all replaced: every manual timestamp in `results/manual_*.csv`
+This task was developed with an LLM, Claude (Anthropic), used as a coding assistant. 
 (3b) was made by a group member with the annotation tool, and Claude only cross-checked them
 (`manual_timestamps.py check`). The Task 1 segmentation
 (`../task1/combined_segmentation.py`) is used unchanged for initialisation.

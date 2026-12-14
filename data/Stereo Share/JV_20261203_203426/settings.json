@@ -1,0 +1,47 @@
+{
+  "started": "2026-12-03 20:34:26.508",
+  "left_index": 1,
+  "right_index": 0,
+  "size": [
+    1280,
+    800
+  ],
+  "measured_fps_at_start": 30.91,
+  "calibration": "Cam_data\\Stereo\\stereo_calibration.npz",
+  "calibration_size": [
+    1280,
+    800
+  ],
+  "timestamp_burnt_in": false,
+  "camera_settings": {
+    "left": {
+      "Exposure (log2 s)": -9.0,
+      "Gain": 0.0,
+      "Brightness": 0.0,
+      "Contrast": 32.0,
+      "Saturation": 90.0,
+      "Sharpness": 3.0,
+      "Gamma": 100.0,
+      "White balance (K)": 2000.0,
+      "Auto exposure": 0.0,
+      "Auto white balance": 0.0
+    },
+    "right": {
+      "Exposure (log2 s)": -9.0,
+      "Gain": 0.0,
+      "Brightness": 0.0,
+      "Contrast": 32.0,
+      "Saturation": 90.0,
+      "Sharpness": 3.0,
+      "Gamma": 100.0,
+      "White balance (K)": 2000.0,
+      "Auto exposure": 0.0,
+      "Auto white balance": 0.0
+    }
+  },
+  "stopped": "2026-12-03 20:44:44.711",
+  "frames": 15786,
+  "dropped": 0,
+  "duration_s": 618.102,
+  "mean_fps": 25.54
+}

@@ -64,10 +64,37 @@ def load_calibration(cal_file, side="left"):
     return d["K" + k], d["D" + k]
 
 
+def ensure_joined(path):
+    """GitHub LFS refuses files over 2 GB, so the 4 GB 30-min take is stored as byte-exact parts
+    (<path>.part00, .part01, ... made with `split -b`). If <path> is missing, join the parts once and
+    check the result against <path>.sha256 (written from the original file)."""
+    if os.path.exists(path):
+        return path
+    parts = sorted(p for p in os.listdir(os.path.dirname(path))
+                   if p.startswith(os.path.basename(path) + ".part"))
+    if not parts:
+        return path
+    import hashlib
+    print(f"joining {len(parts)} parts into {path} (once) ...")
+    h, tmp = hashlib.sha256(), path + ".joining"
+    with open(tmp, "wb") as out:
+        for p in parts:
+            with open(os.path.join(os.path.dirname(path), p), "rb") as f:
+                while chunk := f.read(1 << 24):
+                    out.write(chunk)
+                    h.update(chunk)
+    ref = path + ".sha256"
+    if os.path.exists(ref) and open(ref).read().split()[0] != h.hexdigest():
+        os.remove(tmp)
+        raise IOError(f"joined {path} does not match {ref}; are the LFS parts downloaded (git lfs pull)?")
+    os.replace(tmp, path)
+    return path
+
+
 def session(name, side="left"):
     folder, ao, cal, desc, *video = SESSIONS[name]
     K, D = load_calibration(cal, side)
-    vid = os.path.join(folder, video[0] if video else f"{side}.mp4")
+    vid = ensure_joined(os.path.join(folder, video[0] if video else f"{side}.mp4"))
     return dict(name=name, video=vid, ts=read_timestamps(folder, side),
                 ao=ao, K=K, D=D, desc=desc, side=side)
 

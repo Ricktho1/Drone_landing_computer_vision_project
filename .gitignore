@@ -1,10 +1,11 @@
-# raw archives and their extracted contents (too large for git)
+# raw archives and their extracted contents. The files Task 3 uses are force-added and stored
+# with Git LFS (see .gitattributes); everything else under data/ stays out of git.
 *.zip
 data/
 __pycache__/
 *.pyc
 
-# 30-min standalone recording added at the repo root (raw data)
+# 30-min standalone recording at the repo root (force-added, video via Git LFS)
 /video.mp4
 /recording.json
 /timestamps.csv
