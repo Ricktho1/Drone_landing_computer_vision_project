@@ -19,7 +19,7 @@ method (`recurrence_period.py`) and manual timestamps check it.
 | Processing time per frame (3d/3e) | 14.0 ms (frame interval 53.5 ms) | 12.8 ms (frame interval 31.5 ms) | 12.9 ms (frame interval 32.1 ms) |
 
 - **The cycle time varies.** Within one 30-min recording, consecutive turns took 393.6 → 496.7 →
-  467.1 s (manual), i.e. up to about 25 %. Between recordings it ranged from about 360–383 s (Earth, 27/11) to 394–497 s
+  467.1 s (manual), i.e. up to about 25 %. Between recordings it ranged from about 359–490 s (Earth, 27/11) to 394–497 s
   (Sun, 03/12 and 08/12). The instantaneous spin rate varies much more, between about 0.35 and 1.3 deg/s
   within a single turn (figures below). The AO does not turn at a constant speed.
 - **Appearance recurrence agrees with the manual marks to within 1.4 s on the three sun30 turns, 2.4 s
@@ -32,9 +32,22 @@ method (`recurrence_period.py`) and manual timestamps check it.
   start-up. Over a full turn it is 1.7–3.6 % short on the Sun views, 5 % short on the Earth side view (against
   recurrence) and 9 % short on the close bottom view
   (explained in 3c). It processes frames 2.5–5× faster than they arrive.
-- **For Task 4 (Person B):** ω = 2π / T. With the latest data (Sun AO, 08/12, mean of the three
-  manual turns, 452.5 s): **ω = 0.0139 rad/s = 0.796 deg/s**. Over 08/12 the turn varied from 393.6 to
-  496.7 s, i.e. 0.0126–0.0160 rad/s. For the Earth AO (27/11): T ≈ 357–383 s, ω ≈ 0.0164–0.0176 rad/s.
+- **For Task 4 (Person B):** ω = 2π / T, per AO:
+
+  | AO | Recording | Period T | ω | Source |
+  |---|---|---|---|---|
+  | **Sun** | 08/12, 30-min take, mean of 3 turns (393.6 / 496.7 / 467.1 s) | **452.5 s** | **0.0139 rad/s (0.80 deg/s)** | manual, confirmed by recurrence |
+  | Sun | 03/12 | 435.6 s | 0.0144 rad/s | manual (recurrence 435.5 s) |
+  | **Earth** | 27/11 19:01, `side` | 359 s | 0.0175 rad/s | recurrence (manual 377.4 s, end mark found 20 s late) |
+  | Earth | 27/11 19:29, `above` | ≈ 394 s | ≈ 0.0160 rad/s | feature flow only (reads a few % fast) |
+  | Earth | 27/11 19:43, `bottom` | 382.9 s | 0.0164 rad/s | manual (recurrence 377.7 s) |
+  | Earth | 27/11 20:02, `bottom2` | 489.5 s | 0.0128 rad/s | recurrence |
+
+  **Sun AO: ω ≈ 0.0139 rad/s** (latest data; per turn 0.0126–0.0160 rad/s). **Earth AO: typically
+  ω ≈ 0.016 rad/s (T ≈ 380–390 s)**, but 0.0128–0.0175 rad/s across four recordings within one hour.
+  On average the Sun AO turned more slowly, but the ranges overlap, and the two AOs were filmed on
+  different days, so the difference cannot be attributed to the AO itself rather than to drift over
+  time. As the speed is not constant, Task 4 should preferably use the live estimate of 3e.
 
 ---
 
@@ -236,8 +249,8 @@ Bottom and sun: [bottom](figures/manual_check_bottom.jpg), [sun](figures/manual_
   measures the same three turns independently as 393.9, 496.1 and 468.5 s, so the change is real and
   not a marking error. Because the speed also varies within a turn, a turn's duration depends on where
   it starts (by recurrence, a turn starting at 152.5 s lasts about 440 s, one starting at 57 s about 394 s).
-- **Between recordings:** about 357–377 s (Earth, 27/11 19:01; 359 s by recurrence), 383 s (Earth, 27/11
-  19:43), 436 s (Sun, 03/12)
+- **Between recordings:** about 357–377 s (Earth, 27/11 19:01; 359 s by recurrence), ≈ 394 s (Earth,
+  19:29, flow only), 383 s (Earth, 19:43), 490 s (Earth, 20:02, recurrence), 436 s (Sun, 03/12)
   and 394–497 s (Sun, 08/12).
 - **Within a turn**, the speed changes much more (section 5): the AO speeds up and slows down
   (0.35–1.3 deg/s). The period is an average over these variations.
