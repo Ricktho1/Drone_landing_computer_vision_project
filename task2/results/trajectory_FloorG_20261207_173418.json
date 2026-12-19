@@ -1,0 +1,35 @@
+{
+  "recording": "FloorG_20261207_173418",
+  "frames_used": 6001,
+  "duration_s": 600.0093999999999,
+  "distance_Z0_m": 25.8262,
+  "metres_per_pixel": 0.02777507898291979,
+  "axes": {
+    "X (image x)": {
+      "std_cm": 6.262730215436147,
+      "peak_to_peak_cm": 28.250032833527428,
+      "noise_cm": 0.0839291498319455,
+      "dominant_period_s": 24.003824000002567
+    },
+    "Y (image y)": {
+      "std_cm": 6.195312716385484,
+      "peak_to_peak_cm": 26.774620637954882,
+      "noise_cm": 0.1615038221191677,
+      "dominant_period_s": 24.003824000002567
+    },
+    "Z (depth, stereo)": {
+      "std_cm": 4.769134250580488,
+      "peak_to_peak_cm": 26.959999999999695,
+      "noise_cm": 2.8889440709387726,
+      "dominant_period_s": 75.01195000000801
+    }
+  },
+  "camera_shift_px": {
+    "max_abs_dx": 0.123,
+    "max_abs_dy": 3.6509
+  },
+  "image_plane_speed_m_s": {
+    "mean": 0.021247108815743324,
+    "p95": 0.038830446576423
+  }
+}

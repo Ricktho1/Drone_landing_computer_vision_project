@@ -1,0 +1,25 @@
+{
+  "recording": "Floor6_20261208_184439",
+  "frames_used": 16746,
+  "duration_s": 1799.9279,
+  "scale_from": "known diameter 9.0 m / median diameter 460.3 px",
+  "metres_per_pixel": 0.019551227340859144,
+  "axes": {
+    "X (image x)": {
+      "std_cm": 5.317062635574076,
+      "peak_to_peak_cm": 24.37604403921233,
+      "noise_cm": 0.11907153239656842,
+      "dominant_period_s": 23.99923600001695
+    },
+    "Y (image y)": {
+      "std_cm": 0.3639447781374407,
+      "peak_to_peak_cm": 1.8052256771834438,
+      "noise_cm": 0.13257068554777626,
+      "dominant_period_s": 24.32355000001718
+    }
+  },
+  "camera_shift_px": {
+    "max_abs_dx": 0.09966014417318547,
+    "max_abs_dy": 0.3198146033852822
+  }
+}

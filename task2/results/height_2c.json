@@ -1,0 +1,23 @@
+{
+  "recording": "FloorG_20261207_173418",
+  "distance_to_centre_m": 25.85586686633311,
+  "radius_m": 4.625328329065011,
+  "diameter_m": 9.250656658130023,
+  "up_in_camera_frame": [
+    0.011395465524935387,
+    -0.0009106948239322294,
+    0.9999346548652105
+  ],
+  "camera_tilt_from_vertical_deg": 0.6550080300677573,
+  "axis_spread_rms_deg": 7.236506979658303,
+  "height_lowest_point_above_camera_m": 21.21217098035725,
+  "height_std_over_windows_m": 0.16538602421887477,
+  "height_err_from_0.1px_disparity_m": 0.04172107251655353,
+  "rotation_period_median_s": 459.0759267797681,
+  "rotation_sense": "counter-clockwise seen from above",
+  "rotation_sense_agreement": 1.0,
+  "rotation_period_iqr_s": [
+    401.5718657359768,
+    531.0941480456754
+  ]
+}

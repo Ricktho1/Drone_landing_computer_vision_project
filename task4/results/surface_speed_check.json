@@ -1,0 +1,22 @@
+{
+  "samples": 60,
+  "features_per_sample_median": 298.0,
+  "perspective_factor": 1.2777024446282443,
+  "fraction_moving_right": 1.0,
+  "omega_mean_rad_s": 0.013824186827144999,
+  "omega_percentiles_10_50_90_rad_s": [
+    0.009582716673487658,
+    0.01389142649375492,
+    0.018049328959315544
+  ],
+  "period_from_mean_omega_s": 454.5066835209434,
+  "vertical_motion_median_cm_s": -0.046909033833418184,
+  "R_m": 4.620834142650157,
+  "v_equator_mean_cm_s": 6.387927448524615,
+  "v_equator_10_90_cm_s": [
+    4.428014438419471,
+    8.340295550712948
+  ],
+  "period_rotation_period_py_s": 455.30221481037796,
+  "v_equator_formula_cm_s": 6.376766079230473
+}

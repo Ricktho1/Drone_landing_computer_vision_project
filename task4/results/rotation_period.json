@@ -1,0 +1,21 @@
+{
+  "video": "Dataset/Task3_video/video.mp4",
+  "snapshots": 1699,
+  "duration_s": 1799.7069,
+  "turns": 3.952774314417805,
+  "period_s": 455.30221481037796,
+  "period_err_s": 1.043884678034349,
+  "spin_deg_per_s_mean": 0.7906836125318016,
+  "spin_deg_per_s_min_30s": 0.4388806544245275,
+  "spin_deg_per_s_max_30s": 1.1800394724532552,
+  "period_at_fastest_spin_s": 305.074540643606,
+  "period_at_slowest_spin_s": 820.2685544935719,
+  "time_per_turn_s_percentiles_10_50_90": [
+    426.36115,
+    465.5346,
+    493.74275
+  ],
+  "drift_per_turn_px": 623.6200572942564,
+  "drift_per_turn_rel_spread": 0.010614453022975093,
+  "starts_matched": 1286
+}

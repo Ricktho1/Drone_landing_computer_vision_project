@@ -1,0 +1,141 @@
+{
+  "captures": [
+    {
+      "capture": "capture_20261209_122424",
+      "points": 98397,
+      "centre": [
+        25.80633115015259,
+        0.5636866744636196,
+        -1.17245112328916
+      ],
+      "distance_m": 25.839100443606892,
+      "radius_m": 4.698270231475351,
+      "diameter_m": 9.396540462950702,
+      "sphere_fit_rms_cm": 1.9424445364036227,
+      "up": [
+        0.9999792234624174,
+        0.006415996655206342,
+        -0.0006225997278748315
+      ],
+      "tilt_deg": 0.36933883003874046,
+      "wall_patches": 16302,
+      "slab_patches": 8758,
+      "bottom_points": 143,
+      "height_lowest_point_above_lidar_m": 21.15588560620021,
+      "height_lowest_point_std_m": 0.006497270520424847,
+      "height_sphere_model_m": 21.11187133203648
+    },
+    {
+      "capture": "capture_20261209_124443",
+      "points": 108481,
+      "centre": [
+        25.82151048648656,
+        0.6864555615301844,
+        0.8549231969211446
+      ],
+      "distance_m": 25.84477739726781,
+      "radius_m": 4.714800361138339,
+      "diameter_m": 9.429600722276678,
+      "sphere_fit_rms_cm": 2.1335771887034505,
+      "up": [
+        0.9999407166168824,
+        0.009518826746309977,
+        0.005287266693596091
+      ],
+      "tilt_deg": 0.6238874730164037,
+      "wall_patches": 13237,
+      "slab_patches": 10908,
+      "bottom_points": 191,
+      "height_lowest_point_above_lidar_m": 21.150617156836066,
+      "height_lowest_point_std_m": 0.010644798630153697,
+      "height_sphere_model_m": 21.11623379735329
+    },
+    {
+      "capture": "capture_20261209_124724",
+      "points": 108755,
+      "centre": [
+        25.79602983941123,
+        0.5862193928698538,
+        1.3155077373792172
+      ],
+      "distance_m": 25.836202686530306,
+      "radius_m": 4.69957692622329,
+      "diameter_m": 9.39915385244658,
+      "sphere_fit_rms_cm": 1.9750210230962288,
+      "up": [
+        0.9999201257245436,
+        0.010422338292238587,
+        0.007149617859381719
+      ],
+      "tilt_deg": 0.7241757651397884,
+      "wall_patches": 15326,
+      "slab_patches": 11524,
+      "bottom_points": 149,
+      "height_lowest_point_above_lidar_m": 21.15131588472946,
+      "height_lowest_point_std_m": 0.010534983828059234,
+      "height_sphere_model_m": 21.109907628434144
+    },
+    {
+      "capture": "capture_20261209_124742",
+      "points": 118636,
+      "centre": [
+        25.800143243430504,
+        0.7083841978537945,
+        1.243861983910857
+      ],
+      "distance_m": 25.8398218296551,
+      "radius_m": 4.703280789735575,
+      "diameter_m": 9.40656157947115,
+      "sphere_fit_rms_cm": 2.0658581440505412,
+      "up": [
+        0.9999179242069104,
+        0.0106697181706663,
+        0.007092387743322466
+      ],
+      "tilt_deg": 0.7340880336215796,
+      "wall_patches": 16621,
+      "slab_patches": 12315,
+      "bottom_points": 160,
+      "height_lowest_point_above_lidar_m": 21.153086510860128,
+      "height_lowest_point_std_m": 0.01046822896154129,
+      "height_sphere_model_m": 21.111125097713128
+    },
+    {
+      "capture": "capture_20261209_124755",
+      "points": 108797,
+      "centre": [
+        25.791876157378244,
+        0.41493163475021666,
+        1.5426183621278473
+      ],
+      "distance_m": 25.84129863977867,
+      "radius_m": 4.69697596573156,
+      "diameter_m": 9.39395193146312,
+      "sphere_fit_rms_cm": 1.999861528381031,
+      "up": [
+        0.999919025019977,
+        0.010109256229116681,
+        0.00772957577054954
+      ],
+      "tilt_deg": 0.7291484982094246,
+      "wall_patches": 14899,
+      "slab_patches": 12200,
+      "bottom_points": 130,
+      "height_lowest_point_above_lidar_m": 21.15302441818951,
+      "height_lowest_point_std_m": 0.008587579726574751,
+      "height_sphere_model_m": 21.10893013071845
+    }
+  ],
+  "n_captures": 5,
+  "height_lowest_point_above_lidar_m": 21.152785915363076,
+  "height_spread_between_captures_m": 0.0020383711725991574,
+  "diameter_m": 9.405161709721646,
+  "distance_to_centre_m": 25.84024019936776,
+  "camera_height_lowest_point_above_camera_m": 21.21217098035725,
+  "camera_minus_lidar_m": 0.059385064994174286,
+  "lidar_height_above_floor_m": 0.097,
+  "height_lowest_point_above_floor_lidar_m": 21.249785915363077,
+  "camera_height_above_floor_m": 0.04,
+  "height_lowest_point_above_floor_camera_m": 21.25217098035725,
+  "camera_minus_lidar_above_floor_m": 0.002385064994172126
+}

@@ -1,0 +1,55 @@
+{
+  "views": {
+    "side": {
+      "recording": "Floor6_20261207_170506",
+      "frames": 58,
+      "distance_m": 17.34627979525161,
+      "diameter_m": 8.532234011475206,
+      "diameter_std_m": 0.015914046965575076,
+      "diameter_along_image_x_m": 8.637490061589213,
+      "diameter_along_image_y_m": 8.382823674973828,
+      "ratio_y_over_x": 0.9706866249826953,
+      "radius_min_max_over_directions_m": [
+        4.18655470649917,
+        4.328582115866164
+      ],
+      "error_vs_reference_pct": -5.197399872497721
+    },
+    "side 90": {
+      "recording": "Floor6_20261207_172153",
+      "frames": 16,
+      "distance_m": 16.68946118657031,
+      "diameter_m": 8.192226581525393,
+      "diameter_std_m": 0.010004689768922393,
+      "diameter_along_image_x_m": 8.04457511382883,
+      "diameter_along_image_y_m": 8.306660206085132,
+      "ratio_y_over_x": 1.0322612252306618,
+      "radius_min_max_over_directions_m": [
+        4.012125899596222,
+        4.1567165145778056
+      ],
+      "error_vs_reference_pct": -8.975260205273417
+    },
+    "bottom": {
+      "recording": "FloorG_20261207_173418",
+      "frames": 61,
+      "distance_m": 25.853097321559243,
+      "diameter_m": 9.241668285300314,
+      "diameter_std_m": 0.01643496135391863,
+      "diameter_along_image_x_m": 9.218174841383215,
+      "diameter_along_image_y_m": 9.249260553277734,
+      "ratio_y_over_x": 1.0036764801480111,
+      "radius_min_max_over_directions_m": [
+        4.6018098591873065,
+        4.674737997669048
+      ],
+      "error_vs_reference_pct": 2.6852031700034917
+    }
+  },
+  "reference_diameter_m": 9.0,
+  "best_view": "bottom",
+  "diameter_m": 9.241668285300314,
+  "radius_m": 4.620834142650157,
+  "radius_err_m": 0.1208341426501569,
+  "note": "image y = world vertical in 'side'; image x = world vertical in 'side 90'. Side-view stereo distances read 5-9 % small (scale of those set-ups); shape ratios are scale-free and valid."
+}
