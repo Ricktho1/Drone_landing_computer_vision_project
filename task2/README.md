@@ -3,6 +3,12 @@
 All scripts use our own stereo recordings in `../Dataset/` (two Arducams, baseline 1.41 m,
 calibrated with a ChArUco board). In these recordings the AO is a glowing orange **Sun** model.
 
+**Data.** The stereo recordings (7th Dec, 3.5 GB) are too large for GitHub. They are in the team's
+shared folder. Put them in `Dataset/recordings/` before running the scripts. The 30-minute video
+(8th Dec) is already in this repository, as `video.mp4.part00` and `video.mp4.part01` in the top
+folder. Join the two parts into `video.mp4` and put it in `Dataset/Task3_video/`, together with
+`timestamps.csv` from the top folder.
+
 | File | What it does |
 |---|---|
 | `stereo_utils.py` | Loads the calibration, rectifies frame pairs, reads `timestamps.csv`, triangulates |
