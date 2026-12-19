@@ -198,7 +198,8 @@ def compare(name, A, B, offset, sync_desc):
     ax[0].set_ylabel("omega (deg/s)")
     ax[0].set_ylim(0, np.nanpercentile(np.degrees(np.r_[wa, wb]), 99) * 1.6)
     ax[0].legend(loc="upper right")
-    ax[0].set_title(f"{name}: per-frame (dots) and 10 s median (lines); sync = {sync_desc}")
+    ax[0].set_title(f"{A['label']} vs {B['label']}: per-frame (dots), 10 s median (lines)\n"
+                    f"sync: {sync_desc}", fontsize=10)
     ax[1].plot(grid[m], diff, color="k")
     ax[1].axhline(0, color="grey", lw=0.5)
     ax[1].set_ylabel("A - B (deg/s)")
