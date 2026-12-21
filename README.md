@@ -118,5 +118,6 @@ link to each folder.
 | `data/stereo_pairs/` | calibration of the 27/11 rig | Task 3 |
 | `data/Synced/` | 07/12 two-view take: ground floor and 6th floor at the same time, on a network-synced clock | Task 3 (3f) |
 
-All recordings were made by the group on our own laptops and cameras. Every video comes with a
+All recordings were made by the group on group members' laptops, with borrowed cameras and a
+borrowed LiDAR. Every video comes with a
 `timestamps.csv` that gives the capture time of each frame.
