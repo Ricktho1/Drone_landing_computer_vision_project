@@ -36,7 +36,8 @@ SESSIONS = {
     # 30-min single-camera take of 08/12 (recording.json: standalone, view 6, 30 fps). Its own
     # calibration file was not shared, so the intrinsics of the same camera model (Arducam OV9782,
     # 1280x800) from the 03/12 rig calibration are used - see the sensitivity test in the README.
-    "sun30":      (ROOT, "sun", CAL_DEC, "side view, Sun AO, 30-min take", "video.mp4"),
+    "sun30":      (os.path.join(ROOT, "Dataset", "Task3_video"), "sun", CAL_DEC,
+                   "side view, Sun AO, 30-min take", "video.mp4"),   # shared with Tasks 2 and 4
     # 07/12 two-camera take (Synced/): two laptops recording at the same time on one network-synced
     # clock (t_s in timestamps.csv), each camera with its own ChArUco calibration
     "sync_floorG": (SYNC, "sun", os.path.join(DATA, "Synced", "camera_calibration.npz"),
@@ -335,3 +336,8 @@ def rotation_angle_axis(R):
     ax = np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]])
     n = np.linalg.norm(ax)
     return ang, (ax / n if n > 1e-12 else np.array([0.0, 0.0, 0.0]))
+
+
+if __name__ == "__main__":
+    # `python common.py`: rebuild the 4 GB 30-min video from its LFS parts once (also for Tasks 2, 4)
+    print(ensure_joined(os.path.join(ROOT, "Dataset", "Task3_video", "video.mp4")))

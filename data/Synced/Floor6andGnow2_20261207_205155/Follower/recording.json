@@ -1,0 +1,77 @@
+{
+  "role": "follower",
+  "view": "Floor 6",
+  "laptop": "DESKTOP-MMTO3RA",
+  "camera_index": 1,
+  "size": [
+    1280,
+    800
+  ],
+  "schedule": {
+    "take": "Floor6andGnow2_20261207_205155",
+    "start": 122450.9725333,
+    "stop": 123050.9725333,
+    "lossless": false
+  },
+  "sync_at_start": {
+    "offset_ms": 119068424.5789,
+    "rtt_ms": 11.898700000074314,
+    "n": 148,
+    "rtt_median_ms": 19.142449999890232,
+    "state": "connected",
+    "synced": true
+  },
+  "calibration": null,
+  "camera_fps_at_start": 31.55,
+  "video": "video.mp4",
+  "started": "2026-12-07 20:51:51.339",
+  "sync_at_end": {
+    "offset_ms": 119068419.34645002,
+    "rtt_ms": 11.882499999956053,
+    "n": 148,
+    "rtt_median_ms": 20.21164999996472,
+    "state": "connected",
+    "synced": true
+  },
+  "sync_events": [
+    {
+      "t_s": 220.659,
+      "event": "lost"
+    },
+    {
+      "t_s": 222.689,
+      "event": "connected"
+    },
+    {
+      "t_s": 255.974,
+      "event": "lost"
+    },
+    {
+      "t_s": 258.201,
+      "event": "connected"
+    },
+    {
+      "t_s": 278.715,
+      "event": "lost"
+    },
+    {
+      "t_s": 296.3,
+      "event": "connected"
+    },
+    {
+      "t_s": 310.541,
+      "event": "lost"
+    },
+    {
+      "t_s": 312.581,
+      "event": "connected"
+    }
+  ],
+  "stopped_at": 123050.9725333,
+  "stopped": "2026-12-07 21:01:56.348",
+  "frames": 18001,
+  "dropped": 0,
+  "first_t_s": 0.006945300003280863,
+  "last_t_s": 599.9865533500124,
+  "mean_fps": 30.00101963215336
+}

@@ -1,0 +1,44 @@
+{
+  "started": "2026-12-07 17:05:06.454",
+  "session": "Cam_data\\Stereo\\sessions\\UW_20261207_1520",
+  "left_index": 2,
+  "right_index": 1,
+  "size": [
+    1280,
+    800
+  ],
+  "measured_fps_at_start": 32.29,
+  "calibration": "Cam_data\\Stereo\\sessions\\UW_20261207_1520\\stereo_calibration.npz",
+  "timestamp_burnt_in": false,
+  "camera_settings": {
+    "left": {
+      "Exposure (log2 s)": -9.0,
+      "Gain": 27.0,
+      "Brightness": 0.0,
+      "Contrast": 32.0,
+      "Saturation": 90.0,
+      "Sharpness": 3.0,
+      "Gamma": 100.0,
+      "White balance (K)": -1.0,
+      "Auto exposure": 0.0,
+      "Auto white balance": -1.0
+    },
+    "right": {
+      "Exposure (log2 s)": -9.0,
+      "Gain": 27.0,
+      "Brightness": 0.0,
+      "Contrast": 32.0,
+      "Saturation": 90.0,
+      "Sharpness": 3.0,
+      "Gamma": 100.0,
+      "White balance (K)": -1.0,
+      "Auto exposure": 0.0,
+      "Auto white balance": -1.0
+    }
+  },
+  "stopped": "2026-12-07 17:15:07.363",
+  "frames": 17275,
+  "dropped": 21,
+  "duration_s": 599.999,
+  "mean_fps": 28.79
+}

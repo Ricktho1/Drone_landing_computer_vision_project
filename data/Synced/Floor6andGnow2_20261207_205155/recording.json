@@ -1,0 +1,42 @@
+{
+  "role": "leader",
+  "view": "floor",
+  "laptop": "Abdullahs-Asus",
+  "camera_index": 0,
+  "size": [
+    1280,
+    800
+  ],
+  "schedule": {
+    "take": "Floor6andGnow2_20261207_205155",
+    "start": 122450.9725333,
+    "stop": 123050.9725333,
+    "lossless": false
+  },
+  "sync_at_start": {
+    "offset_ms": 0.0,
+    "rtt_ms": 0.0,
+    "n": 0,
+    "state": "leader",
+    "synced": true
+  },
+  "calibration": "..\\..\\camera_calibration.npz",
+  "camera_fps_at_start": 30.92,
+  "video": "video.mp4",
+  "started": "2026-12-07 20:51:55.029",
+  "sync_at_end": {
+    "offset_ms": 0.0,
+    "rtt_ms": 0.0,
+    "n": 0,
+    "state": "leader",
+    "synced": true
+  },
+  "sync_events": [],
+  "stopped_at": 123050.9725333,
+  "stopped": "2026-12-07 21:02:00.038",
+  "frames": 17999,
+  "dropped": 0,
+  "first_t_s": 0.00859630000195466,
+  "last_t_s": 599.9748057000106,
+  "mean_fps": 29.99835610408585
+}

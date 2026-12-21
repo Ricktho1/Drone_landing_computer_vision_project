@@ -88,13 +88,15 @@ python compare_views.py --pair sun                           # 3f: simultaneous 
 python make_figures.py                                       # figures + tables
 ```
 
-**Data.** The recordings used here are stored in the repository with Git LFS (about 10.4 GB), at the
-paths the code expects: `../data/...` for the stereo sessions and the repository root for the 30-min
-take (`video.mp4`, `timestamps.csv`, `recording.json`). Install Git LFS (`git lfs install`) before
-cloning, or run `git lfs pull` afterwards; `GIT_LFS_SKIP_SMUDGE=1 git clone ...` skips the videos.
-GitHub LFS does not accept files over 2 GB, so the 4 GB `video.mp4` is stored as two byte-exact parts
-(`video.mp4.part00`, `.part01`); `common.py` joins them on first use and verifies the result against
-`video.mp4.sha256`. Only the data used are included: both cameras of the five stereo sessions and the
+**Data.** The recordings used here are stored in the repository with Git LFS, at the paths the code
+expects: `../data/...` for the stereo sessions and the two-view take (`../data/Synced/`), and
+`../Dataset/Task3_video/` for the 30-min take, which Tasks 2 and 4 use too. Install Git LFS
+(`git lfs install`) before cloning, or run `git lfs pull` afterwards;
+`GIT_LFS_SKIP_SMUDGE=1 git clone ...` skips the videos. GitHub LFS does not accept files over 2 GB,
+so the 4 GB `video.mp4` of the 30-min take is stored as two byte-exact parts (`video.mp4.part00`,
+`.part01`); `common.py` joins them on first use and verifies the result against `video.mp4.sha256`
+(`python common.py` does this once, e.g. before running the Task 2 and 4 scripts). Only the data used
+are included: both cameras of the five stereo sessions, both cameras of the two-view take and the
 30-min take.
 
 **Environment.** On the Anaconda installation used here, NumPy crashed on matrix products (exit code
@@ -109,7 +111,7 @@ GitHub LFS does not accept files over 2 GB, so the 4 GB `video.mp4` is stored as
 | `bottom` | `recordings/20261127_194333` | from below, close, looking up | Earth | 721 s | 14.1 |
 | `bottom2` | `recordings/20261127_200254` | from below, tilted | Earth | 667 s | 22.7 |
 | `sun` | `Stereo Share/JV_20261203_203426` | level | Sun | 618 s | 31.2 |
-| `sun30` | repository root, `video.mp4` (08/12, 30-min take) | level | Sun | 1800 s | 31.3 |
+| `sun30` | `../Dataset/Task3_video/video.mp4` (08/12, 30-min take, shared with Tasks 2 and 4) | level | Sun | 1800 s | 31.3 |
 | `sync_floorG` | `Synced/Floor6andGnow2_20261207_205155` | ground floor, looking up | Sun | 600 s | 30.0 |
 | `sync_floor6` | `Synced/Floor6andGnow2_20261207_205155/Follower` | 6th floor, level (same time) | Sun | 600 s | 30.0 |
 
