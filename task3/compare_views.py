@@ -259,6 +259,10 @@ if __name__ == "__main__":
         offset, desc = 0.0, "shared clock (one capture program, timestamps.csv)"
     elif p.views:
         A, B = (session_view(s) for s in p.views)
+        if p.label_a != "view A":
+            A["label"] = p.label_a
+        if p.label_b != "view B":
+            B["label"] = p.label_b
         name = p.name if p.name != "two_views" else f"{p.views[0]}_vs_{p.views[1]}"
         if p.sync == "omega":
             offset, desc = None, "omega"
