@@ -1,0 +1,62 @@
+﻿{
+ "name": "sync_floorG_vs_sync_floor6",
+ "sync": "shared network clock (t_s in both timestamps.csv)",
+ "offset_s": 0.0,
+ "overlap_s": 599.9664,
+ "omega_A_median_deg_s": 0.603605307592371,
+ "omega_B_median_deg_s": 0.6130018154325165,
+ "diff_mean_deg_s": -0.020184890398623426,
+ "diff_rms_deg_s": 0.06042954523091452,
+ "diff_rel_rms": 0.10011433708552482,
+ "omega_corr": 0.9603706631286586,
+ "residual_lag_s": 2.8421709430404007e-13,
+ "cycle_A_median_s": null,
+ "cycle_B_median_s": 579.0189035411652,
+ "period_last_A_s": null,
+ "period_last_B_s": 592.715,
+ "axis_A_cam": [
+  0.0697305,
+  0.16426,
+  0.983949
+ ],
+ "axis_B_cam": [
+  -0.0101569,
+  -0.999932,
+  0.00580104
+ ],
+ "labels": [
+  "sync_floorG",
+  "sync_floor6"
+ ]
+}
+{
+ "name": "sync_floorG_vs_floor6_omegasync",
+ "sync": "omega-curve cross-correlation (offset -0.0 s, corr 0.96)",
+ "offset_s": -6.821210263296962e-12,
+ "overlap_s": 599.9664,
+ "omega_A_median_deg_s": 0.603605307592371,
+ "omega_B_median_deg_s": 0.6130018154325165,
+ "diff_mean_deg_s": -0.020184890398623426,
+ "diff_rms_deg_s": 0.06042954523091452,
+ "diff_rel_rms": 0.10011433708552482,
+ "omega_corr": 0.9603706631286586,
+ "residual_lag_s": 2.8421709430404007e-13,
+ "cycle_A_median_s": null,
+ "cycle_B_median_s": 579.0189035411652,
+ "period_last_A_s": null,
+ "period_last_B_s": 592.715,
+ "axis_A_cam": [
+  0.0697305,
+  0.16426,
+  0.983949
+ ],
+ "axis_B_cam": [
+  -0.0101569,
+  -0.999932,
+  0.00580104
+ ],
+ "labels": [
+  "sync_floorG",
+  "sync_floor6"
+ ]
+}

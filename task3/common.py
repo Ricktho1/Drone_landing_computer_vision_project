@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, "task1"))   # Task 1 is imported, never mo
 REC = os.path.join(DATA, "recordings", "recordings")
 CAL_NOV = os.path.join(DATA, "stereo_pairs", "stereo_calibration.npz")          # rig used on 27/11
 CAL_DEC = os.path.join(DATA, "Stereo Share", "stereo_calibration.npz")           # rig used on 03/12
+SYNC = os.path.join(DATA, "Synced", "Floor6andGnow2_20261207_205155")           # two cameras, 07/12
 
 # name -> (folder, AO type, calibration file, short description of the view)
 SESSIONS = {
@@ -36,6 +37,12 @@ SESSIONS = {
     # calibration file was not shared, so the intrinsics of the same camera model (Arducam OV9782,
     # 1280x800) from the 03/12 rig calibration are used - see the sensitivity test in the README.
     "sun30":      (ROOT, "sun", CAL_DEC, "side view, Sun AO, 30-min take", "video.mp4"),
+    # 07/12 two-camera take (Synced/): two laptops recording at the same time on one network-synced
+    # clock (t_s in timestamps.csv), each camera with its own ChArUco calibration
+    "sync_floorG": (SYNC, "sun", os.path.join(DATA, "Synced", "camera_calibration.npz"),
+                    "bottom view from the ground floor, Sun AO (two-camera take)", "video.mp4"),
+    "sync_floor6": (os.path.join(SYNC, "Follower"), "sun", os.path.join(SYNC, "Follower", "camera_calibration.npz"),
+                    "side view from the 6th floor, Sun AO (two-camera take)", "video.mp4"),
 }
 
 
@@ -56,10 +63,13 @@ def read_timestamps(folder, side="left"):
 
 
 def load_calibration(cal_file, side="left"):
-    """K, dist for one camera of the stereo rig, or (None, None)."""
+    """K, dist for one camera of a stereo rig (K1/D1, K2/D2), or of a single camera (K/D), or
+    (None, None)."""
     if cal_file is None or not os.path.exists(cal_file):
         return None, None
-    d = np.load(cal_file)
+    d = np.load(cal_file, allow_pickle=True)
+    if "K" in d:
+        return d["K"], d["D"]
     k = "1" if side == "left" else "2"
     return d["K" + k], d["D" + k]
 

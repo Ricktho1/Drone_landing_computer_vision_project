@@ -22,7 +22,12 @@ Examples
   python compare_views.py --pair bottom
   python compare_views.py --pair sun
 
-  # two cameras at different perspectives (the new recording): bottom + side, flash for sync
+  # two cameras at different perspectives, filmed at the same time on one network-synced clock
+  python compare_views.py --views sync_floorG sync_floor6                # shared clock
+  python compare_views.py --views sync_floorG sync_floor6 --sync omega \\
+                          --name sync_floorG_vs_floor6_omegasync         # independent check from video
+
+  # two cameras with separate clocks: bottom + side, flash for sync
   python compare_views.py --a camA.mp4 --a-ts camA_timestamps.csv --a-cal calA.npz \\
                           --b camB.mp4 --b-ts camB_timestamps.csv --b-cal calB.npz \\
                           --ao earth --sync event --event-window 30 --name bottom_vs_side
@@ -224,9 +229,17 @@ def stereo_pair(session):
     return A, B
 
 
+def session_view(session):
+    """One camera of a registered session (C.SESSIONS)."""
+    S = C.session(session)
+    return dict(args=(S["video"], S["ts"], S["ao"], S["K"], S["D"]), tag=session, label=session)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pair", choices=list(C.SESSIONS), help="left/right of one of our stereo recordings")
+    ap.add_argument("--views", nargs=2, choices=list(C.SESSIONS), metavar="SESSION",
+                    help="two sessions filmed at the same time on one shared clock (e.g. sync_floorG sync_floor6)")
     ap.add_argument("--a"), ap.add_argument("--b")
     ap.add_argument("--a-ts"), ap.add_argument("--b-ts")
     ap.add_argument("--a-cal"), ap.add_argument("--b-cal")
@@ -244,6 +257,13 @@ if __name__ == "__main__":
         A, B = stereo_pair(p.pair)
         name = f"stereo_{p.pair}"
         offset, desc = 0.0, "shared clock (one capture program, timestamps.csv)"
+    elif p.views:
+        A, B = (session_view(s) for s in p.views)
+        name = p.name if p.name != "two_views" else f"{p.views[0]}_vs_{p.views[1]}"
+        if p.sync == "omega":
+            offset, desc = None, "omega"
+        else:
+            offset, desc = 0.0, "shared network clock (t_s in both timestamps.csv)"
     else:
         tsa, tsb = read_ts_file(p.a_ts), read_ts_file(p.b_ts)
         Ka, Da = load_cal(p.a_cal, p.a_cal_side)

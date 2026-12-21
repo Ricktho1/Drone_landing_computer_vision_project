@@ -20,13 +20,17 @@ independent offline method (`recurrence_period.py`) and against manual timestamp
 
 - **The cycle time varies.** Within the 30-min recording, consecutive turns took 393.6 → 496.7 →
   467.1 s, a change of up to about 25 %. Across recordings the turn took about 359–490 s for the Earth
-  AO (27/11) and 394–497 s for the Sun AO (03/12 and 08/12). Within a single turn the instantaneous
+  AO (27/11) and 394–497 s for the Sun AO (03/12 and 08/12); in the 07/12 two-view take the Sun AO
+  turned even more slowly, once in about 590–610 s. Within a single turn the instantaneous
   spin rate varies even more, between about 0.35 and 1.3 deg/s: the AO does not turn at a constant speed.
 - **Appearance recurrence agrees with the manual marks** to within 1.4 s on the three turns of the
   30-min take, 2.4 s on the 03/12 Sun recording and 4.9 s on the Earth bottom view. On the Earth side
   view the manual end mark was found to be late by an image-correlation check (section 4).
   Recurrence is the most accurate automatic method, but it needs a full turn of video before it can
   answer.
+- **Two viewpoints at the same time agree (3f):** a ground-floor and a 6th-floor camera filming the Sun
+  AO simultaneously give ω(t) curves with correlation 0.96 over 10 min and total angles within 3.2 %;
+  the remaining difference is the AO's 24 s swing.
 - **The real-time feature-flow method** gives an angular velocity for every frame from 1 s after
   start-up. Over a full turn it reads 1.7–3.6 % short on the Sun views, 5 % short on the Earth side view
   and 9 % short on the close bottom view (explained in 3c). It processes frames 2.5–5× faster than
@@ -79,6 +83,7 @@ python recurrence_period.py --session side sun sun30         # 3c: second method
 python manual_timestamps.py annotate --session sun30         # 3b: make the manual marks
 python manual_timestamps.py check --session sun30            # 3b: cross-check the marks (--frac 0.8 for bottom)
 python benchmark.py                                          # 3d: timing, visualisation off and on
+python compare_views.py --views sync_floorG sync_floor6      # 3f: two viewpoints at the same time
 python compare_views.py --pair sun                           # 3f: simultaneous stereo pair (also side, above, bottom, bottom2)
 python make_figures.py                                       # figures + tables
 ```
@@ -105,6 +110,8 @@ GitHub LFS does not accept files over 2 GB, so the 4 GB `video.mp4` is stored as
 | `bottom2` | `recordings/20261127_200254` | from below, tilted | Earth | 667 s | 22.7 |
 | `sun` | `Stereo Share/JV_20261203_203426` | level | Sun | 618 s | 31.2 |
 | `sun30` | repository root, `video.mp4` (08/12, 30-min take) | level | Sun | 1800 s | 31.3 |
+| `sync_floorG` | `Synced/Floor6andGnow2_20261207_205155` | ground floor, looking up | Sun | 600 s | 30.0 |
+| `sync_floor6` | `Synced/Floor6andGnow2_20261207_205155/Follower` | 6th floor, level (same time) | Sun | 600 s | 30.0 |
 
 - All 27/11 and 03/12 sessions come from **one stereo rig**: two Arducam OV9782 cameras, 15.6 cm apart,
   recorded by one program. Left and right therefore see the AO from almost the same viewpoint, at the
@@ -116,7 +123,8 @@ GitHub LFS does not accept files over 2 GB, so the 4 GB `video.mp4` is stored as
   `Stereo Share/stereo_calibration.npz` for the 03/12 rig (RMS 0.47 px). The calibration file of the
   30-min take is not available; it uses the same camera model at the same resolution, so the 03/12
   left-camera intrinsics are used. `sensitivity.py` shows that this matters little (section 5.4).
-- **No recording shows two different viewpoints at the same time.** See 3f for how this was handled.
+- **Two-view take (07/12):** two laptops on one network-synced clock, each camera with its own
+  calibration (`Synced/camera_calibration.npz`, `Synced/.../Follower/camera_calibration.npz`). See 3f.
 
 ---
 
@@ -447,14 +455,16 @@ duration of the last turn and needs one full turn of history.
 
 ### 8.1 Available data
 
-There is **no recording of two different viewpoints taken at the same time.** Every 27/11 and 03/12
-video comes from one stereo rig (two cameras 15.6 cm apart, same direction), and the 08/12 take is a
-single camera (`recording.json`: `"role": "standalone"`). 3f is therefore answered in two parts:
+3f is answered at three levels:
 
-1. **Simultaneous, near-identical viewpoints:** left vs right camera of the rig, synchronised by a shared
+1. **Two different viewpoints at the same time (main result, section 8.3):** the Sun AO on 07/12,
+   20:52–21:02, filmed for 10 min by two laptops at once, one camera on the ground floor looking up
+   (`sync_floorG`) and one on the 6th floor looking across (`sync_floor6`), on one network-synchronised
    clock.
-2. **Different viewpoints, not simultaneous:** side, above and bottom views of the same AO on the same
-   evening (27/11, 19:01–20:14), compared by spin axis, noise and bias.
+2. **Simultaneous, near-identical viewpoints (section 8.4):** left vs right camera of the 27/11 and 03/12
+   stereo rig (15.6 cm apart, same direction), on one shared clock.
+3. **Different viewpoints, not simultaneous (section 8.5):** side, above and bottom views of the Earth AO
+   on 27/11, 19:01–20:14.
 
 `compare_views.py` is written for the general two-camera case and accepts any two videos.
 
@@ -462,7 +472,7 @@ single camera (`recording.json`: `"role": "standalone"`). 3f is therefore answer
 
 | `--sync` | When to use | How |
 |---|---|---|
-| `shared` | one program records both cameras (this rig) | both cameras' frame times come from one `timestamps.csv`. The 03/12 file even has separate `left_s` / `right_s` columns per frame pair (mean gap 15 ms) |
+| `shared` | one program records both cameras (this rig), or two computers on one network-synced clock (the 07/12 take) | frame times on one clock: one `timestamps.csv` for the rig (the 03/12 file has `left_s` / `right_s` per frame pair, mean gap 15 ms); for the 07/12 take the `t_s` column of each laptop's `timestamps.csv` |
 | `wallclock` | two computers with synchronised clocks | offset = difference of the start times (`recording.json` has `started` and `shared_s`) |
 | `event` | independent cameras | one sharp event visible to **both** (torch flash, light switch, clapper board): the largest jump in mean brightness in each video gives the coarse offset, then cross-correlation of \|dB/dt\| within ±1 s refines it |
 | `omega` | fallback, no event recorded | cross-correlate the two ω(t) curves; the speed changes by tens of % over minutes, which gives a ~1 s alignment |
@@ -474,7 +484,56 @@ lag** as a check. The `event` method was tested on the only clip with a sudden b
 offset found (20.4 s) is meaningless. The sync event must be visible to both cameras, and the
 residual-lag check is what detects such a failure.
 
-### 8.3 Left vs right camera, simultaneous (`compare_views.py --pair side|above|bottom|bottom2|sun`)
+### 8.3 Two different viewpoints at the same time (`compare_views.py --views sync_floorG sync_floor6`)
+
+Two laptops recorded the Sun AO on one schedule (07/12, 20:52:00–21:02:00, 600 s, 30 fps), each camera
+with its own ChArUco calibration (RMS 0.14 px and 0.10 px). The follower laptop kept its clock aligned to
+the leader over the network: the offset moved by only 5 ms between start and end, although the
+connection dropped four times between 221 s and 313 s. Both `timestamps.csv` files therefore give every
+frame a time `t_s` on the same clock.
+
+| | Ground floor, looking up (`sync_floorG`) | 6th floor, looking across (`sync_floor6`) |
+|---|---|---|
+| Spin axis in the camera frame | (0.07, 0.16, 0.98): 10° from the optical axis | (−0.01, −1.00, 0.01): 1° from the image vertical |
+| ω median (10 s medians) | 0.604 deg/s | 0.613 deg/s |
+| Total angle over the same 599 s | 353.3° | 364.8° |
+| Mean ω → period | 0.590 deg/s → 610 s | 0.609 deg/s → 591 s |
+| Share of ω power at the 18–30 s band (swing) | 22 % | 7 % |
+
+| Comparison | Value |
+|---|---|
+| Correlation of the two ω(t) curves (10 s medians, 600 s) | **0.960** |
+| RMS difference | 0.060 deg/s (10.0 %), mean −0.020 deg/s |
+| Offset found from the video alone (`--sync omega`, ±120 s search) | **0.0 s** (corr 0.96), the same as the network clock |
+| Residual lag after synchronisation | 0.0 s |
+| Dominant period of the difference | 23.6 s |
+
+![](figures/views_sync_floorG_vs_sync_floor6.png)
+
+- **Both viewpoints measure the same rotation at the same moment.** Over 10 minutes the spin rate
+  changes between about 0.1 and 1.1 deg/s, and the two cameras follow every change (correlation 0.96).
+  Their total angles differ by 3.2 % over the same 599 s.
+- **The synchronisation is confirmed independently.** Aligning the two ω curves from the video content
+  alone (`--sync omega`) gives an offset of 0.0 s, the same as the network clock.
+- **The axis is found correctly from both sides without being told the viewpoint:** along the optical
+  axis for the camera looking up, along the image vertical for the camera looking across, as expected
+  for a vertical spin axis.
+- **The remaining difference is the swing.** It oscillates with a period of 23.6 s, which matches the
+  24.0 s swing measured in Task 2. The bottom view carries most of it (22 % of its ω power in the
+  18–30 s band against 7 % for the side view).
+- The AO turned slowly at this time, about one turn in 10 min (591–610 s), so only one turn is
+  available. Method B needs about two turns and cannot be used here, and there is no manual reading of
+  this take. These numbers therefore compare the views with each other, not with a ground truth. Like
+  the 30-min take, they show that the speed changes from turn to turn: 591–610 s here against
+  394–497 s on 08/12.
+
+```bash
+python compare_views.py --views sync_floorG sync_floor6                    # shared network clock
+python compare_views.py --views sync_floorG sync_floor6 --sync omega \
+                        --name sync_floorG_vs_floor6_omegasync             # sync from the video alone
+```
+
+### 8.4 Left vs right camera, simultaneous (`compare_views.py --pair side|above|bottom|bottom2|sun`)
 
 | Pair | Overlap | ω median L / R (deg/s) | RMS difference of 10 s medians | Correlation of ω(t) | Residual lag | Turn L / R (median, s) | Axis L / R (camera frame) |
 |---|---|---|---|---|---|---|---|
@@ -500,7 +559,7 @@ Other pairs: [above](figures/views_stereo_above.png), [bottom](figures/views_ste
   (4.9–7.8 % RMS, correlation 0.99), consistent with the swing appearing smaller there.
 - A residual lag of 0–2 s confirms the shared-clock synchronisation.
 
-### 8.4 Different perspectives (same AO, same evening, not simultaneous)
+### 8.5 Different perspectives (same AO, same evening, not simultaneous)
 
 | View | Spin axis in the camera frame | Angle to the image vertical | ω jitter (median \|ω − 10 s median\|) | Method A bias |
 |---|---|---|---|---|
@@ -519,10 +578,10 @@ Other pairs: [above](figures/views_stereo_above.png), [bottom](figures/views_ste
   distant level view of a high-contrast AO (Sun) is best.
 - The periods differ between these sessions (359 vs 378 s by recurrence for side and bottom), but they
   were recorded 40 min apart. Since the speed varies by up to 25 % from turn to turn, and more within a
-  turn, this cannot be attributed to the viewpoint. This is exactly why simultaneous recordings are
-  needed; the simultaneous left/right pairs show that the method agrees with itself within 1–2 %.
+  turn, this cannot be attributed to the viewpoint. This is exactly why the simultaneous two-view take
+  of section 8.3 is needed.
 
-**Running a true two-view recording:**
+**Two cameras with separate clocks** (not needed for our data) can be synchronised with a flash:
 
 ```bash
 python compare_views.py --a bottom.mp4 --a-ts bottom_timestamps.csv --a-cal calA.npz \
@@ -542,7 +601,8 @@ python compare_views.py --a bottom.mp4 --a-ts bottom_timestamps.csv --a-cal calA
   per-frame rate.
 - **Manual reading on the side view** is unreliable because of the swing and cloud texture (end mark
   20 s late, section 4); an image-correlation check is a useful safeguard.
-- **3f** has no truly simultaneous recording from different viewpoints (section 8.1).
+- **3f:** the simultaneous two-view take covers only one turn, so neither method B nor a manual reading
+  can give a reference period for it (section 8.3).
 - **`sun30` intrinsics** are borrowed from the same camera model (sensitivity: ±1.7 % per ±10 % in f).
 - All timing was measured on one laptop; on a slower machine the margin of 2.5–5× would shrink.
 
