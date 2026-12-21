@@ -103,6 +103,9 @@ The full list of commands, with run times, is in each task's README.
 
 ## Data
 
+**[Datasets.pdf](Datasets.pdf)** describes every dataset in more detail, with a sample frame and a
+link to each folder.
+
 | Folder | Contents | Used by |
 |---|---|---|
 | `Dataset_25/` | course dataset (images and masks), plus our own Sun photos and masks in `gaia/` | Task 1 |
